@@ -1,12 +1,12 @@
 from pyoxigraph import NamedNode
 
-from pyrdf_prefix.namespace import PredefinedNamespace
+from pyrdf_prefix import PredefinedNamespace
 
 
 class DCAT(PredefinedNamespace):
     """Data catalog vocabulary"""
 
-    # Conversion-Date: 2024-09-30T10:48+00:00
+    # Conversion-Date: 2026-12-16T21:37+00:00
     # Source: https://www.w3.org/ns/dcat2.ttl
 
     _nsBaseIri = "http://www.w3.org/ns/dcat#"
@@ -21,7 +21,7 @@ class DCAT(PredefinedNamespace):
     DataService: NamedNode
     """A site or end-point providing operations related to the discovery of, access to, or processing functions on, data or related resources."""
     Dataset: NamedNode
-    """A collection of data, published or curated by a single source, and available for access or download in one or more represenations."""
+    """A collection of data, published or curated by a single source, and available for access or download in one or more representations."""
     Distribution: NamedNode
     """A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."""
     Relationship: NamedNode
