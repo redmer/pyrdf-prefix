@@ -2,7 +2,9 @@ import csv
 import datetime as dt
 import io
 import keyword
+import sys
 import urllib.request
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from string import Template
 from sys import stderr
@@ -47,6 +49,51 @@ class PredefinedClass:
     actualSource: str | None = None  # URL that actually supplied the data
 
 
+def dedupe_rdf_ids(data: bytes) -> bytes:
+    """Drop repeated `rdf:ID` definitions from malformed RDF/XML.
+
+    Some vocabulary files (notably the W3C iCalendar vocabulary) repeat identical
+    property definitions, which makes a strict RDF/XML parser fail. Blocks are
+    identified by their `rdf:ID`; a later duplicate is dropped wholesale when it
+    is identical to the first one, else its children are merged into the first.
+    """
+    rdf_id = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}ID"
+    root = ET.fromstring(data)
+    first: dict[str, ET.Element] = {}
+    changed = False
+    for parent in root.iter():
+        for child in list(parent):
+            id_value = child.get(rdf_id)
+            if id_value is None:
+                continue
+            original = first.get(id_value)
+            if original is None:
+                first[id_value] = child
+                continue
+            changed = True
+            if ET.tostring(original) != ET.tostring(child):
+                known = {ET.tostring(grandchild) for grandchild in original}
+                for grandchild in list(child):
+                    if ET.tostring(grandchild) not in known:
+                        original.append(grandchild)
+            parent.remove(child)
+    if not changed:
+        return data
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def _parse(data: bytes, fmt: RdfFormat, info: PredefinedClass) -> Store:
+    store = Store()
+    try:
+        store.load(io.BytesIO(data), fmt, base_iri=info.nsIRI)
+    except SyntaxError:
+        if fmt != RdfFormat.RDF_XML:
+            raise
+        store = Store()
+        store.load(io.BytesIO(dedupe_rdf_ids(data)), fmt, base_iri=info.nsIRI)
+    return store
+
+
 def load_from_url(info: PredefinedClass) -> DescMapping:
     if info.downloadFormat is None:
         raise ValueError("Cannot attempt to download file without format")
@@ -63,9 +110,8 @@ def load_from_url(info: PredefinedClass) -> DescMapping:
             with urllib.request.urlopen(req) as response:
                 content_type = response.headers.get("Content-Type")
                 data = response.read()
-            store = Store()
             fmt = sniff_format(content_type) or info.downloadFormat
-            store.load(io.BytesIO(data), fmt, base_iri=info.nsIRI)
+            store = _parse(data, fmt, info)
         except Exception as err:  # e.g. missing URL, HTTP error, or parse failure
             print(f"Source {url!r} unusable for {info.nsIRI}: {err}", file=stderr)
             last_error = err
@@ -99,9 +145,14 @@ def load_from_url(info: PredefinedClass) -> DescMapping:
         get_docstring = Template("""
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
 
 SELECT DISTINCT ?docstring WHERE {
-  $this rdfs:comment|skos:definition ?ds .
+  {
+    $this rdfs:comment|skos:definition ?ds .
+  } UNION {
+    $this schema:description|skos:note ?ds .
+  }
 
   # The language has to be either EN or have no language tag
   FILTER ( LANGMATCHES(LANG(?ds), "en") || LANG(?ds) = '')
@@ -189,7 +240,10 @@ def known_prefixes():
 
 if __name__ == "__main__":
     failed = set()
+    wanted = set(sys.argv[1:])
     for alias, info in known_prefixes().items():
+        if wanted and alias not in wanted:
+            continue
         try:
             contents = load_from_url(info)
             result = predefined_class_as_string(alias, contents, info)
