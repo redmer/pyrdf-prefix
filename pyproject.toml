@@ -1,13 +1,17 @@
 [project]
 name = "pyrdf-prefix"
-version = "0.3.0"
+version = "0.2.1"
 description = "Easily access common RDF vocabularies and your own custom namespaces, for usage with pyoxigraph"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["pyoxigraph>=0.5.14"]
 
 [dependency-groups]
-dev = ["pytest>=8.3.3", "ruff>=0.6.8"]
+dev = [
+    "commitizen>=4.20.1",
+    "pytest>=8.3.3",
+    "ruff>=0.6.8",
+]
 
 [build-system]
 requires = ["hatchling"]
