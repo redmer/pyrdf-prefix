@@ -1,13 +1,13 @@
 from pyoxigraph import NamedNode
 
-from pyrdf_prefix.namespace import PredefinedNamespace
+from pyrdf_prefix import PredefinedNamespace
 
 
 class GEO(PredefinedNamespace):
     """GeoSPARQL Ontology"""
 
-    # Conversion-Date: 2024-09-30T10:48+00:00
-    # Source: http://www.opengis.net/ont/geosparql#
+    # Conversion-Date: 2026-12-17T14:12+00:00
+    # Source: https://raw.githubusercontent.com/opengeospatial/ogc-geosparql/refs/heads/master/geosparql-next/rdf/ontologies/geo.ttl
 
     _nsBaseIri = "http://www.opengis.net/ont/geosparql#"
     _issueWarning = True
@@ -15,17 +15,17 @@ class GEO(PredefinedNamespace):
     _nonPyIdentifiers = ()
 
     Feature: NamedNode
-    """A discrete spatial phenomenon in a universe of discourse."""
+    """A Feature represents a uniquely identifiable phenomenon, for example a river or an apple. While such phenomena (and therefore the Features used to represent them) are bounded, their boundaries may be crisp (e.g., the declared boundaries of a state), vague (e.g., the delineation of a valley versus its neighboring mountains), and change with time (e.g., a storm front). While discrete in nature, Features may be created from continuous observations, such as an isochrone that determines the region that can be reached by ambulance within 5 minutes."""
     FeatureCollection: NamedNode
     """A collection of individual Features."""
     Geometry: NamedNode
-    """A coherent set of direct positions in space. The positions are held within a Spatial Reference System (SRS)."""
+    """Geometry can be used as a representation of the shape, extent or location of a Feature and may exist as a self-contained entity."""
     GeometryCollection: NamedNode
     """A collection of individual Geometries."""
     SpatialObject: NamedNode
-    """Anything spatial (being or having a shape, position or an extent)."""
+    """Subclasses of this class are expected to be used for instance data."""
     SpatialObjectCollection: NamedNode
-    """A collection of individual Spatial Objects."""
+    """This is the superclass of Feature Collection and Geometry Collection."""
     asDGGS: NamedNode
     """The Discrete Global Grid System (DGGS) serialization of a Geometry"""
     asGML: NamedNode
@@ -39,7 +39,7 @@ class GEO(PredefinedNamespace):
     coordinateDimension: NamedNode
     """The number of measurements or axes needed to describe the position of this Geometry in a coordinate system."""
     defaultGeometry: NamedNode
-    """The default Geometry to be used in spatial calculations. It is usually the most detailed Geometry."""
+    """Duplicate properties defaultGeometry and hasDefaultGeometry exist because of an inconsistency between ontology and documentation in GeoSPARQL 1.0. Only hasDefaultGeometry is described in the documention."""
     dggsLiteral: NamedNode
     """A textual serialization of a Discrete Global Grid (DGGS) Geometry object."""
     dimension: NamedNode
@@ -71,7 +71,7 @@ class GEO(PredefinedNamespace):
     hasCentroid: NamedNode
     """The arithmetic mean position of all the Geometry points of a given Feature."""
     hasDefaultGeometry: NamedNode
-    """The default Geometry to be used in spatial calculations. It is usually the most detailed Geometry."""
+    """Duplicate properties defaultGeometry and hasDefaultGeometry exist because of an inconsistency between ontology and documentation in GeoSPARQL 1.0. Only hasDefaultGeometry is described in the documention."""
     hasGeometry: NamedNode
     """A spatial representation for a given Feature."""
     hasLength: NamedNode
@@ -85,9 +85,9 @@ class GEO(PredefinedNamespace):
     hasMetricSize: NamedNode
     """Subproperties of this property are used to indicate the size of a Spatial Object, as a measurement or estimate of one or more dimensions of the Spatial Object's spatial presence. Units are always metric (meter, square meter or cubic meter)."""
     hasMetricSpatialAccuracy: NamedNode
-    """The positional accuracy of the coordinates of a Geometry in meters."""
+    """Spatial accuracy is applicable when a Geometry is used to represent a Feature. It is expressed as a distance that indicates the truthfullness of the positions (coordinates) that define the Geometry. In this case accuracy defines a zone surrounding each coordinate within wich the real positions are known to be. The accuracy value defines this zone as a distance from the coordinate(s) in all directions (e.g. a line, a circle or a sphere, depending on spatial dimension)."""
     hasMetricSpatialResolution: NamedNode
-    """The spatial resolution of a Geometry in meters."""
+    """Spatial resolution specifies the level of detail of a Geometry. It the smallest dinstinguishable distance between spatially adjacent coordinates."""
     hasMetricVolume: NamedNode
     """The volume of a Spatial Object in cubic meters."""
     hasPerimeterLength: NamedNode
@@ -95,11 +95,11 @@ class GEO(PredefinedNamespace):
     hasSerialization: NamedNode
     """Connects a Geometry object with its text-based serialization."""
     hasSize: NamedNode
-    """Subproperties of this property are used to indicate the size of a Spatial Object as a measurement or estimate of one or more dimensions of the Spatial Object's spatial presence."""
+    """The recommended way to specify size is by using a subproperty of hasMetricSize. Subproperties of hasSize can be used if more complex expressions are necessary, for example if the unit of length can not be converted to meter, or if additional data are needed to describe the measurement or estimate."""
     hasSpatialAccuracy: NamedNode
-    """The positional accuracy of the coordinates of a Geometry."""
+    """Spatial accuracy is applicable when a Geometry is used to represent a Feature. It is expressed as a distance that indicates the truthfullness of the positions (coordinates) that define the Geometry. In this case accuracy defines a zone surrounding each coordinate within wich the real positions are known to be. The accuracy value defines this zone as a distance from the coordinate(s) in all directions (e.g. a line, a circle or a sphere, depending on spatial dimension)."""
     hasSpatialResolution: NamedNode
-    """The spatial resolution of a Geometry."""
+    """Spatial resolution specifies the level of detail of a Geometry. It the smallest distinguishable distance between spatially adjacent coordinates."""
     hasVolume: NamedNode
     """The volume of a three-dimensional Spatial Object."""
     isEmpty: NamedNode
@@ -123,6 +123,24 @@ class GEO(PredefinedNamespace):
     rcc8tpp: NamedNode
     """States that the subject SpatialObject is spatially covered by the object SpatialObject. DE-9IM: TFFTTFTTT"""
     rcc8tppi: NamedNode
+    """States that the subject SpatialObject spatially covers the object SpatialObject. DE-9IM: TTTFTTFFT"""
+    rcc9cr: NamedNode
+    """States that the subject SpatialObject spatially crosses the object SpatialObject. DE-9IM: T*TFFTT** v TFT*F*TT* v TFTFFFTFT v TTTFFFTTT v TFTTFTTFT"""
+    rcc9dc: NamedNode
+    """States that the subject SpatialObject is spatially disjoint from the object SpatialObject. DE-9IM: FFTFFTTTT"""
+    rcc9ec: NamedNode
+    """States that the subject SpatialObject spatially meets the object SpatialObject. DE-9IM: FFTFTTTTT"""
+    rcc9eq: NamedNode
+    """States that the subject SpatialObject spatially equals the object SpatialObject. DE-9IM: TFFFTFFFT"""
+    rcc9ntpp: NamedNode
+    """States that the subject SpatialObject is spatially inside the object SpatialObject. DE-9IM: TFFTFFTTT"""
+    rcc9ntppi: NamedNode
+    """States that the subject SpatialObject spatially contains the object SpatialObject. DE-9IM: TTTFFTFFT"""
+    rcc9po: NamedNode
+    """States that the subject SpatialObject spatially overlaps the object SpatialObject. DE-9IM: TTTTTTTTT"""
+    rcc9tpp: NamedNode
+    """States that the subject SpatialObject is spatially covered by the object SpatialObject. DE-9IM: TFFTTFTTT"""
+    rcc9tppi: NamedNode
     """States that the subject SpatialObject spatially covers the object SpatialObject. DE-9IM: TTTFTTFFT"""
     sfContains: NamedNode
     """States that the subject SpatialObject spatially contains the object SpatialObject. DE-9IM: T*****FF*"""

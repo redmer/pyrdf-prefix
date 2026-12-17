@@ -1,13 +1,13 @@
 from pyoxigraph import NamedNode
 
-from pyrdf_prefix.namespace import PredefinedNamespace
+from pyrdf_prefix import PredefinedNamespace
 
 
 class DOAP(PredefinedNamespace):
     """Description of a Project (DOAP) vocabulary"""
 
-    # Conversion-Date: 2024-09-30T10:48+00:00
-    # Source: http://usefulinc.com/ns/doap#
+    # Conversion-Date: 2026-12-17T14:12+00:00
+    # Source: https://raw.githubusercontent.com/ewilderj/doap/master/schema/doap.rdf
 
     _nsBaseIri = "http://usefulinc.com/ns/doap#"
     _issueWarning = True

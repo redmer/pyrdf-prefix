@@ -1,13 +1,13 @@
 from pyoxigraph import NamedNode
 
-from pyrdf_prefix.namespace import PredefinedNamespace
+from pyrdf_prefix import PredefinedNamespace
 
 
 class OWL(PredefinedNamespace):
     """The OWL 2 Schema vocabulary (OWL 2)"""
 
-    # Conversion-Date: 2024-09-30T10:48+00:00
-    # Source: http://www.w3.org/2002/07/owl#
+    # Conversion-Date: 2026-12-17T13:24+00:00
+    # Source: https://www.w3.org/2002/07/owl.ttl
 
     _nsBaseIri = "http://www.w3.org/2002/07/owl#"
     _issueWarning = True
