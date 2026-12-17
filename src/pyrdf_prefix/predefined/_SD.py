@@ -1,12 +1,12 @@
 from pyoxigraph import NamedNode
 
-from pyrdf_prefix.namespace import PredefinedNamespace
+from pyrdf_prefix import PredefinedNamespace
 
 
 class SD(PredefinedNamespace):
     """SPARQL 1.1 Service Description"""
 
-    # Conversion-Date: 2024-09-30T10:48+00:00
+    # Conversion-Date: 2026-12-16T21:37+00:00
     # Source: https://www.w3.org/ns/sparql-service-description.ttl
 
     _nsBaseIri = "http://www.w3.org/ns/sparql-service-description#"
@@ -37,7 +37,7 @@ class SD(PredefinedNamespace):
     GraphCollection: NamedNode
     """An instance of sd:GraphCollection represents a collection of zero or more named graph descriptions. Each named graph description belonging to an sd:GraphCollection MUST be linked with the sd:namedGraph predicate."""
     Language: NamedNode
-    """An instance of sd:Language represents one of the SPARQL languages, including specific configurations providing particular features or extensions. This document defines three instances of sd:Language: sd:SPARQL10Query, sd:SPARQL11Query, and sd:SPARQL11Update."""
+    """An instance of sd:Language represents one of the SPARQL languages, including specific configurations providing particular features or extensions. This document defines five instances of sd:Language: sd:SPARQLQuery, sd:SPARQLUpdate, sd:SPARQL10Query, sd:SPARQL11Query, and sd:SPARQL11Update."""
     NamedGraph: NamedNode
     """An instance of sd:NamedGraph represents a named graph having a name (via sd:name) and an optional graph description (via sd:graph)."""
     RequiresDataset: NamedNode
@@ -48,6 +48,10 @@ class SD(PredefinedNamespace):
     """sd:SPARQL11Query is an sd:Language representing the SPARQL 1.1 Query language."""
     SPARQL11Update: NamedNode
     """sd:SPARQLUpdate is an sd:Language representing the SPARQL 1.1 Update language."""
+    SPARQLQuery: NamedNode
+    """sd:SPARQLQuery is an sd:Language representing the SPARQL Query language."""
+    SPARQLUpdate: NamedNode
+    """sd:SPARQLUpdate is an sd:Language representing the SPARQL Update language."""
     Service: NamedNode
     """An instance of sd:Service represents a SPARQL service made available via the SPARQL Protocol."""
     UnionDefaultGraph: NamedNode
@@ -90,3 +94,5 @@ class SD(PredefinedNamespace):
     """Relates a named graph description with a resource representing a supported profile of the entailment regime (as declared by sd:entailmentRegime) used for basic graph pattern matching over that graph."""
     supportedLanguage: NamedNode
     """Relates an instance of sd:Service to a SPARQL language (e.g. Query and Update) that it implements."""
+    supportedVersion: NamedNode
+    """Relates an instance of sd:Service to a SPARQL language version that it supports."""

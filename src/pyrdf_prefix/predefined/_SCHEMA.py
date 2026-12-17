@@ -1,12 +1,12 @@
 from pyoxigraph import NamedNode
 
-from pyrdf_prefix.namespace import PredefinedNamespace
+from pyrdf_prefix import PredefinedNamespace
 
 
 class SCHEMA(PredefinedNamespace):
     """Schema.org"""
 
-    # Conversion-Date: 2024-09-30T10:48+00:00
+    # Conversion-Date: 2026-12-16T21:37+00:00
     # Source: https://schema.org/version/latest/schemaorg-all-https.nt
 
     _nsBaseIri = "https://schema.org/"
@@ -31,12 +31,12 @@ For more specific types of accommodations not defined in schema.org, one can use
 See also the <a href="/docs/hotels.html">dedicated document on the use of schema.org for marking up hotels and other forms of accommodations</a>.
 """
     AccountingService: NamedNode
-    """Accountancy business.\n\nAs a [[LocalBusiness]] it can be described as a [[provider]] of one or more [[Service]]'(s).
+    """Accountancy business.\n\nAs a [[LocalBusiness]] it can be described as a [[provider]] of one or more [[Service]]\\(s).
       """
     AchieveAction: NamedNode
     """The act of accomplishing something via previous efforts. It is an instantaneous action rather than an ongoing process."""
     Action: NamedNode
-    """An action performed by a direct agent and indirect participants upon a direct object. Optionally happens at a location with the help of an inanimate instrument. The execution of the action may produce a result. Specific action sub-type documentation specifies the exact expectation of each argument/role.\n\nSee also [blog post](http://blog.schema.org/2014/04/announcing-schemaorg-actions.html) and [Actions overview document](https://schema.org/docs/actions.html)."""
+    """An action performed by a direct agent and indirect participants upon a direct object. Optionally happens at a location with the help of an inanimate instrument. The execution of the action may produce a result. Specific action sub-type documentation specifies the exact expectation of each argument/role.\n\nSee also [blog post](https://blog.schema.org/2014/04/16/announcing-schema-org-actions/) and [Actions overview document](https://schema.org/docs/actions.html)."""
     ActionAccessSpecification: NamedNode
     """A set of requirements that must be fulfilled in order to perform an Action."""
     ActionStatusType: NamedNode
@@ -81,7 +81,6 @@ See also the <a href="/docs/hotels.html">dedicated document on the use of schema
     """Content coded as '<a href="https://cv.iptc.org/newscodes/digitalsourcetype/algorithmicallyEnhanced">algorithmically enhanced</a>' using the IPTC <a href="https://cv.iptc.org/newscodes/digitalsourcetype/">digital source type</a> vocabulary."""
     AlignmentObject: NamedNode
     """An intangible item that describes an alignment between a learning resource and a node in an educational framework.
-
 Should not be used where the nature of the alignment can be described using a simple property, for example to express that a resource [[teaches]] or [[assesses]] a competency."""
     AllWheelDriveConfiguration: NamedNode
     """All-wheel Drive is a transmission layout where the engine drives all four wheels."""
@@ -134,7 +133,7 @@ Should not be used where the nature of the alignment can be described using a si
     Artery: NamedNode
     """A type of blood vessel that specifically carries blood away from the heart."""
     Article: NamedNode
-    """An article, such as a news article or piece of investigative report. Newspapers and magazines have articles of many different types and this is intended to cover them all.\n\nSee also [blog post](http://blog.schema.org/2014/09/schemaorg-support-for-bibliographic_2.html)."""
+    """An article, such as a news article or piece of investigative report. Newspapers and magazines have articles of many different types and this is intended to cover them all.\n\nSee also [blog post](https://blog.schema.org/2014/09/02/schema-org-support-for-bibliographic-relationships-and-periodicals/)."""
     AskAction: NamedNode
     """The act of posing a question / favor to someone.\n\nRelated actions:\n\n* [[ReplyAction]]: Appears generally as a response to AskAction."""
     AskPublicNewsArticle: NamedNode
@@ -157,8 +156,12 @@ Should not be used where the nature of the alignment can be described using a si
     """An audiobook."""
     AudiobookFormat: NamedNode
     """Book format: Audiobook. This is an enumerated value for use with the bookFormat property. There is also a type 'Audiobook' in the bib extension which includes Audiobook specific properties."""
+    Audiology: NamedNode
+    """A specific branch of medical science concerned with the diagnosis, management, and non-surgical treatment of hearing, balance, and related auditory processing disorders, including conditions such as tinnitus, hyperacusis, and misophonia."""
+    AuthenticateAction: NamedNode
+    """The action of authenticating into a device or application."""
     AuthoritativeLegalValue: NamedNode
-    """Indicates that the publisher gives some special status to the publication of the document. ("The Queens Printer" version of a UK Act of Parliament, or the PDF version of a Directive published by the EU Office of Publications.) Something "Authoritative" is considered to be also [[OfficialLegalValue]]."""
+    """Indicates that the publisher gives some special status to the publication of the document. ("The Queens Printer" version of a UK Act of Parliament, or the PDF version of a Directive published by the EU Office of Publications). Something "Authoritative" is considered to be also [[OfficialLegalValue]]"."""
     AuthorizeAction: NamedNode
     """The act of granting permission to an object."""
     AutoBodyShop: NamedNode
@@ -508,6 +511,8 @@ This is the equivalent of Atom's element as defined in Feed Paging and Archiving
     """An action that has already taken place."""
     CompositeCaptureDigitalSource: NamedNode
     """Content coded as '<a href="https://cv.iptc.org/newscodes/digitalsourcetype/compositeCapture">composite capture</a>' using the IPTC <a href="https://cv.iptc.org/newscodes/digitalsourcetype/">digital source type</a> vocabulary."""
+    CompositeDigitalSource: NamedNode
+    """Content coded as '<a href="https://cv.iptc.org/newscodes/digitalsourcetype/algorithmicMedia">algorithmic media</a>' using the IPTC <a href="https://cv.iptc.org/newscodes/digitalsourcetype/">digital source type</a> vocabulary."""
     CompositeSyntheticDigitalSource: NamedNode
     """Content coded as '<a href="https://cv.iptc.org/newscodes/digitalsourcetype/compositeSynthetic">composite synthetic</a>' using the IPTC <a href="https://cv.iptc.org/newscodes/digitalsourcetype/">digital source type</a> vocabulary."""
     CompositeWithTrainedAlgorithmicMediaDigitalSource: NamedNode
@@ -518,6 +523,8 @@ This is the equivalent of Atom's element as defined in Feed Paging and Archiving
     """This type covers computer programming languages such as Scheme and Lisp, as well as other language-like computer representations. Natural languages are best represented with the [[Language]] type."""
     ComputerStore: NamedNode
     """A computer store."""
+    ConferenceEvent: NamedNode
+    """Event type: Conference event."""
     ConfirmAction: NamedNode
     """The act of notifying someone that a future event/action is going to happen as expected.\n\nRelated actions:\n\n* [[CancelAction]]: The antonym of ConfirmAction."""
     Consortium: NamedNode
@@ -545,6 +552,8 @@ This is the equivalent of Atom's element as defined in Feed Paging and Archiving
     """One or more messages between organizations or people on a particular topic. Individual messages can be linked to the conversation with isPartOf or hasPart properties."""
     CookAction: NamedNode
     """The act of producing/preparing food."""
+    Cooperative: NamedNode
+    """An organization that is a joint project of multiple organizations or persons."""
     Corporation: NamedNode
     """Organization: A business corporation."""
     CorrectionComment: NamedNode
@@ -574,6 +583,8 @@ This is the equivalent of Atom's element as defined in Feed Paging and Archiving
     CreativeWorkSeries: NamedNode
     """A CreativeWorkSeries in schema.org is a group of related items, typically but not necessarily of the same kind. CreativeWorkSeries are usually organized into some order, often chronological. Unlike [[ItemList]] which is a general purpose data structure for lists of things, the emphasis with CreativeWorkSeries is on published materials (written e.g. books and periodicals, or media such as TV, radio and games).\n\nSpecific subtypes are available for describing [[TVSeries]], [[RadioSeries]], [[MovieSeries]], [[BookSeries]], [[Periodical]] and [[VideoGameSeries]]. In each case, the [[hasPart]] / [[isPartOf]] properties can be used to relate the CreativeWorkSeries to its parts. The general CreativeWorkSeries type serves largely just to organize these more specific and practical subtypes.\n\nIt is common for properties applicable to an item from the series to be usefully applied to the containing group. Schema.org attempts to anticipate some of these cases, but publishers should be free to apply properties of the series parts to the series as a whole wherever they seem appropriate.
     """
+    Credential: NamedNode
+    """A credential is a certificate that is used to verify the identity of a person or entity."""
     CreditCard: NamedNode
     """A card payment method of a particular brand or name.  Used to mark up a particular payment method and/or the financial product/service that supplies the card account.\n\nCommonly used values:\n\n* http://purl.org/goodrelations/v1#AmericanExpress\n* http://purl.org/goodrelations/v1#DinersClub\n* http://purl.org/goodrelations/v1#Discover\n* http://purl.org/goodrelations/v1#JCB\n* http://purl.org/goodrelations/v1#MasterCard\n* http://purl.org/goodrelations/v1#VISA
        """
@@ -589,6 +600,22 @@ This is the equivalent of Atom's element as defined in Feed Paging and Archiving
     """A service to convert funds from one currency to another currency."""
     DDxElement: NamedNode
     """An alternative, closely-related condition typically considered later in the differential diagnosis process along with the signs that are used to distinguish it."""
+    DECooperativeCharity: NamedNode
+    """DECooperativeCharity: Non-profit type referring to a charitable Cooperative (German Genossenschaft) that has been recognized by the tax authorities as a charitable non-profit."""
+    DEFoundationCharity: NamedNode
+    """DEFoundationCharity: Non-profit type referring to a charitable Foundation (German Stiftung) that has been recognized by the tax authorities as a charitable non-profit."""
+    DEJointStockCompanyCharity: NamedNode
+    """DEJointStockCompanyCharity: Non-profit type referring to a charitable Joint Stock Company (German gAG gemeinnützige Aktiengesellschaft) that has been recognized by the tax authorities as a charitable non-profit."""
+    DELimitedLiabilityCharity: NamedNode
+    """DELimitedLiabilityCharity: Non-profit type referring to a charitable Common Stock Company (German gGmbH or gemeinnützige Gesellschaft mit beschränkter Haftung) that has been recognized by the tax authorities as a charitable non-profit."""
+    DENonprofitType: NamedNode
+    """DENonprofitType: Non-profit organization type originating from Germany in accordance with article 52 of the German fiscal code (Abgabenverordnung or AO)."""
+    DENotRegisteredAssociationCharity: NamedNode
+    """DENotRegisteredAssociationCharity: Non-profit type referring to a charitable association that is not registered with the German association register (gemeinnütziger Verein) and has been recognized by the tax authorities as a charitable non-profit."""
+    DEPublicCharity: NamedNode
+    """DEPublicCharity: Non-profit type referring to a charitable government owned juridical person (German Körperschaft öffentlichen Rechts) that has been recognized by the tax authorities as a charitable non-profit."""
+    DERegisteredAssociationCharity: NamedNode
+    """DERegisteredAssociationCharity: Non-profit type referring to a charitable association that is registered with the German association register (german gemeinnütziger e.v. or gemeinnütziger eingetragener Verein) and has been recognized by the tax authorities as a charitable non-profit."""
     DJMixAlbum: NamedNode
     """DJMixAlbum."""
     DVDFormat: NamedNode
@@ -630,6 +657,8 @@ Originally, URLs from [GoodRelations](http://purl.org/goodrelations/v1) were use
     """A day spa."""
     DeactivateAction: NamedNode
     """The act of stopping or deactivating a device or application (e.g. stopping a timer or turning off a flashlight)."""
+    DeclarationOfConformity: NamedNode
+    """A Declaration of Conformity (DoC), a formal document issued by a manufacturer declaring that a product meets specific regulatory requirements."""
     DecontextualizedContent: NamedNode
     """Content coded 'missing context' in a [[MediaReview]], considered in the context of how it was published or shared.
 
@@ -659,11 +688,11 @@ PostalCode Set: { [94000-94585], [97000, 97999], [13000, 13599]}
 Region = state, canton, prefecture, autonomous community...
 """
     DefinedTerm: NamedNode
-    """A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification, glossaries or dictionaries, product or creative work types, etc. Use the name property for the term being defined, use termCode if the term has an alpha-numeric code allocated, use description to provide the definition of the term."""
+    """A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification, glossaries or dictionaries, product or creative work types, etc. Use the name property for the term being defined, use termCode if the term has an alpha-numeric code allocated, use description to provide the definition of the term. Use the about property to specify what the term is about."""
     DefinedTermSet: NamedNode
-    """A set of defined terms, for example a set of categories or a classification scheme, a glossary, dictionary or enumeration."""
+    """A set of defined terms, for example a set of categories or a classification scheme, a glossary, dictionary or enumeration. Use the about property to specify what the term set is about."""
     DefinitiveLegalValue: NamedNode
-    """Indicates a document for which the text is conclusively what the law says and is legally binding. (E.g. the digitally signed version of an Official Journal.)
+    """Indicates a document for which the text is conclusively what the law says and is legally binding. (e.g. The digitally signed version of an Official Journal.)
   Something "Definitive" is considered to be also [[AuthoritativeLegalValue]]."""
     DeleteAction: NamedNode
     """The act of editing a recipient by removing one of its objects."""
@@ -728,6 +757,8 @@ Region = state, canton, prefecture, autonomous community...
     """DigitalFormat."""
     DigitalPlatformEnumeration: NamedNode
     """Enumerates some common technology platforms, for use with properties such as [[actionPlatform]]. It is not supposed to be comprehensive - when a suitable code is not enumerated here, textual or URL values can be used instead. These codes are at a fairly high level and do not deal with versioning and other nuance. Additional codes can be suggested [in github](https://github.com/schemaorg/schemaorg/issues/3057). """
+    DigitalProductPassport: NamedNode
+    """A digital product passport (DPP), a record containing information about a product's lifecycle, sustainability, and compliance."""
     DirectDebit: NamedNode
     """Payment in advance by direct debit from the bank, equivalent to <code>http://purl.org/goodrelations/v1#DirectDebit</code>."""
     DisabilitySupport: NamedNode
@@ -895,8 +926,12 @@ endorsement rating is particularly useful in the absence of numeric scales as it
     """An entry point, within some Web-based protocol."""
     Enumeration: NamedNode
     """Lists or enumerations—for example, a list of cuisines or music genres, etc."""
+    EnvironmentalProductDeclaration: NamedNode
+    """An Environmental Product Declaration (EPD) that quantifies environmental information on the life cycle of a product."""
     Episode: NamedNode
     """A media episode (e.g. TV, radio, video game) which can be part of a series or season."""
+    Error: NamedNode
+    """Representation of an Error."""
     Event: NamedNode
     """An event happening at a certain time and location, such as a concert, lecture, or festival. Ticketing information may be added via the [[offers]] property. Repeated events may be structured as separate Event objects."""
     EventAttendanceModeEnumeration: NamedNode
@@ -980,6 +1015,13 @@ it may also sometimes prove useful to describe a longer-term series as an Event.
     """Event type: Festival."""
     FilmAction: NamedNode
     """The act of capturing sound and moving images on film, video, or digitally."""
+    FinancialIncentive: NamedNode
+    """<p>Represents financial incentives for goods/services offered by an organization (or individual).</p>
+
+<p>Typically contains the [[name]] of the incentive, the [[incentivizedItem]], the [[incentiveAmount]], the [[incentiveStatus]], [[incentiveType]], the [[provider]] of the incentive, and [[eligibleWithSupplier]].</p>
+
+<p>Optionally contains criteria on whether the incentive is limited based on [[purchaseType]], [[purchasePriceLimit]], [[incomeLimit]], and the [[qualifiedExpense]].
+    """
     FinancialProduct: NamedNode
     """A product provided to consumers and businesses by financial institutions such as banks, insurance companies, brokerage firms, consumer finance companies, and investment companies which comprise the financial services industry."""
     FinancialService: NamedNode
@@ -1018,6 +1060,18 @@ it may also sometimes prove useful to describe a longer-term series as an Event.
     """The day of the week between Thursday and Saturday."""
     FrontWheelDriveConfiguration: NamedNode
     """Front-wheel drive is a transmission layout where the engine drives the front wheels."""
+    FulfillmentTypeCollectionPoint: NamedNode
+    """Fulfillment to a collection point location."""
+    FulfillmentTypeDelivery: NamedNode
+    """Fulfillment to a customer selected address."""
+    FulfillmentTypeEnumeration: NamedNode
+    """A type of product fulfillment."""
+    FulfillmentTypePickupDropoff: NamedNode
+    """Fulfillment through pick-up drop-off locations."""
+    FulfillmentTypePickupInStore: NamedNode
+    """Fulfillment through pick-up in a store."""
+    FulfillmentTypeScheduledDelivery: NamedNode
+    """Fulfillment to a customer selected address after scheduling with the customer."""
     FullGameAvailability: NamedNode
     """Indicates full game availability."""
     FullRefund: NamedNode
@@ -1109,7 +1163,9 @@ Grants support  activities directed towards some agreed collective goals, often 
 The amount of a [[Grant]] is represented using [[amount]] as a [[MonetaryAmount]].
     """
     GraphicNovel: NamedNode
-    """Book format: GraphicNovel. May represent a bound collection of ComicIssue instances."""
+    """This type is deprecated: GraphicNovel does not fit the BookFormatType enumeration, as it can appear in multiple formats (e.g., Hardcover, eBook). It is not mutually exclusive and therefore deprecated. Use standard BookFormatType values instead in combination with the SequentialArt.
+
+Book format: GraphicNovel. May represent a bound collection of ComicIssue instances."""
     GroceryStore: NamedNode
     """A grocery store."""
     GroupBoardingPolicy: NamedNode
@@ -1127,7 +1183,7 @@ The amount of a [[Grant]] is represented using [[amount]] as a [[MonetaryAmount]
     HalalDiet: NamedNode
     """A diet conforming to Islamic dietary practices."""
     Hardcover: NamedNode
-    """Book format: Hardcover."""
+    """A durable, archival-quality book featuring a rigid protective shell made of heavy board wrapped in cloth or paper, designed to withstand heavy use and preservation on a shelf."""
     HardwareStore: NamedNode
     """A hardware store."""
     Head: NamedNode
@@ -1166,7 +1222,7 @@ The amount of a [[Grant]] is represented using [[amount]] as a [[MonetaryAmount]
     HobbyShop: NamedNode
     """A store that sells materials useful or necessary for various hobbies."""
     HomeAndConstructionBusiness: NamedNode
-    """A construction business.\n\nA HomeAndConstructionBusiness is a [[LocalBusiness]] that provides services around homes and buildings.\n\nAs a [[LocalBusiness]] it can be described as a [[provider]] of one or more [[Service]]'(s)."""
+    """A construction business.\n\nA HomeAndConstructionBusiness is a [[LocalBusiness]] that provides services around homes and buildings.\n\nAs a [[LocalBusiness]] it can be described as a [[provider]] of one or more [[Service]]\\(s)."""
     HomeGoodsStore: NamedNode
     """A home goods store."""
     Homeopathic: NamedNode
@@ -1219,9 +1275,35 @@ See also the <a href="/docs/hotels.html">dedicated document on the use of schema
     IOSPlatform: NamedNode
     """Represents the broad notion of iOS-based operating systems."""
     IPTCDigitalSourceEnumeration: NamedNode
-    """<a href="https://www.iptc.org/">IPTC</a> "Digital Source" codes for use with the [[digitalSourceType]] property, providing information about the source for a digital media object. 
-In general these codes are not declared here to be mutually exclusive, although some combinations would be contradictory if applied simultaneously, or might be considered mutually incompatible by upstream maintainers of the definitions. See the IPTC <a href="https://www.iptc.org/std/photometadata/documentation/userguide/">documentation</a> 
+    """<a href="https://www.iptc.org/">IPTC</a> "Digital Source" codes for use with the [[digitalSourceType]] property, providing information about the source for a digital media object.
+In general these codes are not declared here to be mutually exclusive, although some combinations would be contradictory if applied simultaneously, or might be considered mutually incompatible by upstream maintainers of the definitions. See the IPTC <a href="https://www.iptc.org/std/photometadata/documentation/userguide/">documentation</a>
  for <a href="https://cv.iptc.org/newscodes/digitalsourcetype/">detailed definitions</a> of all terms."""
+    ITAmateurSportsClubCharity: NamedNode
+    """ITAmateurSportsClubCharity: Non-profit type referring to Italian amateur sports clubs organized in corporate form (Ital. società sportiva dilettantistica or SSD), as distinct from amateur sports associations (Ital. associazione sportiva dilettantistica or ASD), governed primarily by Legislative Decree No. 36 of 28 February 2021, as amended, and registered in the national register of amateur sports activities established by Legislative Decree No. 39 of 28 February 2021. These entities are generally outside the Italian Third Sector unless also registered in the RUNTS."""
+    ITAssociativeNetworkCharity: NamedNode
+    """ITAssociativeNetworkCharity: Non-profit type referring to Italian associative networks (Ital. rete associativa), associations grouping a large number of Third Sector entities, governed by Article 41 and related provisions of Legislative Decree No. 117 of 3 July 2017, the Italian Third Sector Code."""
+    ITCooperativeCharity: NamedNode
+    """ITCooperativeCharity: Non-profit type referring to Italian social cooperatives (Ital. cooperativa sociale), governed primarily by Law 381 of 8 November 1991. Social cooperatives and their consortia qualify as social enterprises by operation of law under Article 1(4) of Legislative Decree No. 112 of 3 July 2017."""
+    ITMutualAidCharity: NamedNode
+    """ITMutualAidCharity: Non-profit type referring to Italian mutual aid societies (Ital. società di mutuo soccorso or SOMS), governed by Law 3818 of 15 April 1886, in coordination with Articles 42 and following of Legislative Decree No. 117 of 3 July 2017, the Italian Third Sector Code."""
+    ITNonprofitType: NamedNode
+    """ITNonprofitType: Non-profit organization type originating from Italy. Most categories are drawn from the Italian Third Sector Code (Legislative Decree No. 117 of 3 July 2017), although some Italian non-profit entities, such as amateur sports entities, are primarily governed by other legislation."""
+    ITOtherThirdSectorEntityCharity: NamedNode
+    """ITOtherThirdSectorEntityCharity: Non-profit type referring to other Italian Third Sector entities (Ital. Ente del Terzo settore or ETS) registered in the Registro unico nazionale del Terzo settore (RUNTS) under Article 4 of Legislative Decree No. 117 of 3 July 2017 that do not fall within one of the specifically enumerated Third Sector categories."""
+    ITPhilanthropicEntityCharity: NamedNode
+    """ITPhilanthropicEntityCharity: Non-profit type referring to Italian philanthropic entities (Ital. ente filantropico), constituted as recognized associations or foundations and governed by Articles 37 and following of Legislative Decree No. 117 of 3 July 2017, the Italian Third Sector Code."""
+    ITSocialCompanyCharity: NamedNode
+    """ITSocialCompanyCharity: Non-profit type referring to Italian social enterprises (Ital. impresa sociale), a status governed by Legislative Decree No. 112 of 3 July 2017, as amended. The status may be acquired by different types of private entities and is not limited to companies."""
+    ITSocialCooperativeCharity: NamedNode
+    """ITSocialCooperativeCharity: Non-profit type referring to Italian social cooperatives (Ital. cooperativa sociale), governed primarily by Law 381 of 8 November 1991. Social cooperatives and their consortia qualify as social enterprises by operation of law under Article 1(4) of Legislative Decree No. 112 of 3 July 2017."""
+    ITSocialEnterpriseCharity: NamedNode
+    """ITSocialEnterpriseCharity: Non-profit type referring to Italian social enterprises (Ital. impresa sociale), a status governed by Legislative Decree No. 112 of 3 July 2017, as amended. The status may be acquired by different types of private entities and is not limited to companies."""
+    ITSocialPromotionCharity: NamedNode
+    """ITSocialPromotionCharity: Non-profit type referring to Italian social promotion associations (Ital. associazione di promozione sociale or APS), governed primarily by Articles 35 and following of Legislative Decree No. 117 of 3 July 2017, the Italian Third Sector Code, which superseded Law 383 of 2000."""
+    ITSportCompanyCharity: NamedNode
+    """ITSportCompanyCharity: Non-profit type referring to Italian amateur sports clubs organized in corporate form (Ital. società sportiva dilettantistica or SSD), as distinct from amateur sports associations (Ital. associazione sportiva dilettantistica or ASD), governed primarily by Legislative Decree No. 36 of 28 February 2021, as amended, and registered in the national register of amateur sports activities established by Legislative Decree No. 39 of 28 February 2021. These entities are generally outside the Italian Third Sector unless also registered in the RUNTS."""
+    ITVolunteerAssociationCharity: NamedNode
+    """ITVolunteerAssociationCharity: Non-profit type referring to Italian volunteer organizations (Ital. organizzazione di volontariato or ODV), governed primarily by Articles 32 and following of Legislative Decree No. 117 of 3 July 2017, the Italian Third Sector Code, which superseded Law 266 of 1991."""
     IceCreamShop: NamedNode
     """An ice cream shop."""
     IgnoreAction: NamedNode
@@ -1242,6 +1324,38 @@ In general these codes are not declared here to be mutually exclusive, although 
     """Indicates that the item is available only at physical locations."""
     InStorePrepay: NamedNode
     """Payment in advance in some form of shop or kiosk for goods purchased online."""
+    IncentiveQualifiedExpenseType: NamedNode
+    """The types of expenses that are covered by the incentive. For example some incentives are only for the goods (tangible items) but the services (labor) are excluded."""
+    IncentiveQualifiedExpenseTypeGoodsOnly: NamedNode
+    """This incentive applies to goods only."""
+    IncentiveQualifiedExpenseTypeGoodsOrServices: NamedNode
+    """This incentive can apply to either goods or services (or both)."""
+    IncentiveQualifiedExpenseTypeServicesOnly: NamedNode
+    """This incentive applies to services only."""
+    IncentiveQualifiedExpenseTypeUtilityBill: NamedNode
+    """This incentive applies to utility bills."""
+    IncentiveStatus: NamedNode
+    """Enumerates a status for an incentive, such as whether it is active."""
+    IncentiveStatusActive: NamedNode
+    """This incentive is currently active."""
+    IncentiveStatusInDevelopment: NamedNode
+    """This incentive is currently being developed, and may become active/retired in the future."""
+    IncentiveStatusOnHold: NamedNode
+    """This incentive is currently active, but may not be accepting new applicants (e.g. max number of redemptions reached for a year)"""
+    IncentiveStatusRetired: NamedNode
+    """This incentive is not longer available."""
+    IncentiveType: NamedNode
+    """Enumerates common financial incentives for products, including tax credits, tax deductions, rebates and subsidies, etc."""
+    IncentiveTypeLoan: NamedNode
+    """An incentive where the recipient can receive additional funding for the purchase/lease of the good/service, which must be paid back."""
+    IncentiveTypeRebateOrSubsidy: NamedNode
+    """An incentive that reduces the purchase/lease cost of the good/service in question."""
+    IncentiveTypeTaxCredit: NamedNode
+    """An incentive that directly reduces the amount of tax owed by the recipient."""
+    IncentiveTypeTaxDeduction: NamedNode
+    """An incentive that reduces the recipient's amount of taxable income."""
+    IncentiveTypeTaxWaiver: NamedNode
+    """An incentive that reduces/exempts the recipient from taxation applicable to the incentivized good/service (e.g. luxury taxes, registration taxes, circulation tax)."""
     IndividualPhysician: NamedNode
     """An individual medical practitioner. For their official address use [[address]], for affiliations to hospitals use [[hospitalAffiliation]]. 
 The [[practicesAt]] property can be used to indicate [[MedicalOrganization]] hospitals, clinics, pharmacies etc. where this physician practices."""
@@ -1263,6 +1377,8 @@ The [[practicesAt]] property can be used to indicate [[MedicalOrganization]] hos
     """The act of installing an application."""
     Installment: NamedNode
     """Represents the installment pricing component of the total price for an offered product."""
+    InstantaneousEvent: NamedNode
+    """An event with no duration, like for instance a computer log entry."""
     InsuranceAgency: NamedNode
     """An Insurance agency."""
     Intangible: NamedNode
@@ -1338,7 +1454,7 @@ The [[practicesAt]] property can be used to indicate [[MedicalOrganization]] hos
     LegalForceStatus: NamedNode
     """A list of possible statuses for the legal force of a legislation."""
     LegalService: NamedNode
-    """A LegalService is a business that provides legally-oriented services, advice and representation, e.g. law firms.\n\nAs a [[LocalBusiness]] it can be described as a [[provider]] of one or more [[Service]]'(s)."""
+    """A LegalService is a business that provides legally-oriented services, advice and representation, e.g. law firms.\n\nAs a [[LocalBusiness]] it can be described as a [[provider]] of one or more [[Service]]\\(s)."""
     LegalValueLevel: NamedNode
     """A list of possible levels for the legal validity of a legislation."""
     Legislation: NamedNode
@@ -1372,7 +1488,7 @@ The [[practicesAt]] property can be used to indicate [[MedicalOrganization]] hos
     ListItem: NamedNode
     """An list item, e.g. a step in a checklist or how-to description."""
     ListPrice: NamedNode
-    """Represents the list price of an offered product."""
+    """Represents the list price of an offered product. Typically the same as the [MSRP](https://schema.org/MSRP)."""
     ListenAction: NamedNode
     """The act of consuming audio content."""
     LiteraryEvent: NamedNode
@@ -1397,6 +1513,8 @@ The [[practicesAt]] property can be used to indicate [[MedicalOrganization]] hos
     """A lodging business, such as a motel, hotel, or inn."""
     LodgingReservation: NamedNode
     """A reservation for lodging at a hotel, motel, inn, etc.\n\nNote: This type is for information about actual reservations, e.g. in confirmation emails or HTML pages with individual confirmations of reservations."""
+    LoginAction: NamedNode
+    """The action of logging into a device or application."""
     Longitudinal: NamedNode
     """Unlike cross-sectional studies, longitudinal studies track the same people, and therefore the differences observed in those people are less likely to be the result of cultural differences across generations. Longitudinal studies are also used in medicine to uncover predictors of certain diseases."""
     LoseAction: NamedNode
@@ -1435,6 +1553,8 @@ The [[practicesAt]] property can be used to indicate [[MedicalOrganization]] hos
     """A math solver which is capable of solving a subset of mathematical problems."""
     MaximumDoseSchedule: NamedNode
     """The maximum dosing schedule considered safe for a drug or supplement as recommended by an authority or by the drug/supplement's manufacturer. Capture the recommending authority in the recognizingAuthority property of MedicalEntity."""
+    MaximumRetailPrice: NamedNode
+    """The maximum retail price (MRP) of a product sold in India."""
     MayTreatHealthAspect: NamedNode
     """Related topics may be treated by a Topic."""
     MeasurementMethodEnum: NamedNode
@@ -1646,6 +1766,8 @@ See also the <a href="/docs/hotels.html">dedicated document on the use of schema
     """A moving company."""
     MultiCenterTrial: NamedNode
     """A trial that takes place at multiple centers."""
+    MultiFrameComputationalCaptureDigitalSource: NamedNode
+    """Content coded as '<a href="https://cv.iptc.org/newscodes/digitalsourcetype/algorithmicMedia">algorithmic media</a>' using the IPTC <a href="https://cv.iptc.org/newscodes/digitalsourcetype/">digital source type</a> vocabulary."""
     MultiPlayer: NamedNode
     """Play mode: MultiPlayer. Requiring or allowing multiple human players to play simultaneously."""
     MulticellularParasite: NamedNode
@@ -1866,7 +1988,7 @@ or Fast and expensive: $15 in 1-2 days."""
     OfficeEquipmentStore: NamedNode
     """An office equipment store."""
     OfficialLegalValue: NamedNode
-    """All the documents published by an official publisher should have at least the legal value level "OfficialLegalValue". This indicates that the document was published by an organisation with the public task of making it available (e.g. a consolidated version of an EU directive published by the EU Office of Publications)."""
+    """All the documents published by an official publisher should have at least the legal value level "OfficialLegalValue". This indicates that the document was published by an organisation with the public task of making it available (e.g. a consolidated version of a EU directive published by the EU Office of Publications)."""
     OfflineEventAttendanceMode: NamedNode
     """OfflineEventAttendanceMode - an event that is primarily conducted offline. """
     OfflinePermanently: NamedNode
@@ -1889,6 +2011,8 @@ or Fast and expensive: $15 in 1-2 days."""
     """OnlineEventAttendanceMode - an event that is primarily conducted online. """
     OnlineFull: NamedNode
     """Game server status: OnlineFull. Server is online but unavailable. The maximum number of players has reached."""
+    OnlineMarketplace: NamedNode
+    """An eCommerce marketplace."""
     OnlineOnly: NamedNode
     """Indicates that the item is available only online."""
     OnlineStore: NamedNode
@@ -1899,6 +2023,10 @@ or Fast and expensive: $15 in 1-2 days."""
     """A structured value providing information about the opening hours of a place or a certain service inside a place.\n\n
 The place is __open__ if the [[opens]] property is specified, and __closed__ otherwise.\n\nIf the value for the [[closes]] property is less than the value for the [[opens]] property then the hour range is assumed to span over the next day.
       """
+    OperatingSystem: NamedNode
+    """System software that manages computer hardware and software resources, and provides common services for computer programs."""
+    Ophthalmology: NamedNode
+    """A specific branch of medical science that pertains to the diagnosis and treatment of disorders of the eye and its associated visual structures, including medical and surgical interventions."""
     OpinionNewsArticle: NamedNode
     """An [[OpinionNewsArticle]] is a [[NewsArticle]] that primarily expresses opinions rather than journalistic reporting of news and events. For example, a [[NewsArticle]] consisting of a column or [[Blog]]/[[BlogPosting]] entry in the Opinions section of a news publication. """
     Optician: NamedNode
@@ -1970,8 +2098,10 @@ For an [[AudioObject]] to be 'original': No evidence the audio has been misleadi
     """A painting."""
     PalliativeProcedure: NamedNode
     """A medical procedure intended primarily for palliative purposes, aimed at relieving the symptoms of an underlying health condition."""
+    Pamphlet: NamedNode
+    """A small, unbound or stapled booklet consisting of few pages with a flexible paper cover, designed for the economical distribution of focused information on a single subject."""
     Paperback: NamedNode
-    """Book format: Paperback."""
+    """A flexible, lightweight book bound with a thick paper or cardstock cover and glued spine, prioritizing portability and affordability over long-term durability."""
     ParcelDelivery: NamedNode
     """The delivery of a parcel either via the postal service or a commercial service."""
     ParcelService: NamedNode
@@ -2014,8 +2144,7 @@ For an [[AudioObject]] to be 'original': No evidence the audio has been misleadi
     PaymentDue: NamedNode
     """The payment is due, but still within an acceptable time to be received."""
     PaymentMethod: NamedNode
-    """A payment method is a standardized procedure for transferring the monetary amount for a purchase. Payment methods are characterized by the legal and technical structures used, and by the organization or group carrying out the transaction. The following legacy values should be accepted:
-    \n\n* http://purl.org/goodrelations/v1#ByBankTransferInAdvance\n* http://purl.org/goodrelations/v1#ByInvoice\n* http://purl.org/goodrelations/v1#Cash\n* http://purl.org/goodrelations/v1#CheckInAdvance\n* http://purl.org/goodrelations/v1#COD\n* http://purl.org/goodrelations/v1#DirectDebit\n* http://purl.org/goodrelations/v1#GoogleCheckout\n* http://purl.org/goodrelations/v1#PayPal\n* http://purl.org/goodrelations/v1#PaySwarm\n\nStructured values are recommended for newer payment methods."""
+    """A payment method is a standardized procedure for transferring the monetary amount for a purchase. Payment methods are characterized by the legal and technical structures used, and by the organization or group carrying out the transaction. The following legacy values should be accepted: \n\n* http://purl.org/goodrelations/v1#ByBankTransferInAdvance\n* http://purl.org/goodrelations/v1#ByInvoice\n* http://purl.org/goodrelations/v1#Cash\n* http://purl.org/goodrelations/v1#CheckInAdvance\n* http://purl.org/goodrelations/v1#COD\n* http://purl.org/goodrelations/v1#DirectDebit\n* http://purl.org/goodrelations/v1#GoogleCheckout\n* http://purl.org/goodrelations/v1#PayPal\n* http://purl.org/goodrelations/v1#PaySwarm\n\nStructured values, or [UNCE payment means](https://vocabulary.uncefact.org/PaymentMeans) are recommended or for newer annotations."""
     PaymentMethodType: NamedNode
     """The type of payment method, only for generic payment types, specific forms of payments, like card payment should be expressed using subclasses of PaymentMethod."""
     PaymentPastDue: NamedNode
@@ -2034,12 +2163,14 @@ For an [[AudioObject]] to be 'original': No evidence the audio has been misleadi
     """The act of participating in performance arts."""
     PerformanceRole: NamedNode
     """A PerformanceRole is a Role that some entity places with regard to a theatrical performance, e.g. in a Movie, TVSeries etc."""
+    PerformingArtsEvent: NamedNode
+    """Live performance <a class="localLink" href="http://schema.org/Event">Event of the performing arts (music, theatre, dance, acrobatics, spoken word), including performance art and performative sports (e.g. choreographed forms of martial arts, figure skating, competitive ballroom dancing).<br/><br/>Note: Use <a class="localLink" href="http://schema.org/additionalType">additionalType</a> to differentiate between productions / shows (PerformanceWork, EventSeries), tours (EventSeries), and individual performances."""
     PerformingArtsTheater: NamedNode
     """A theater or other performing art center."""
     PerformingGroup: NamedNode
     """A performance group, such as a band, an orchestra, or a circus."""
     Periodical: NamedNode
-    """A publication in any medium issued in successive parts bearing numerical or chronological designations and intended to continue indefinitely, such as a magazine, scholarly journal, or newspaper.\n\nSee also [blog post](http://blog.schema.org/2014/09/schemaorg-support-for-bibliographic_2.html)."""
+    """A publication in any medium issued in successive parts bearing numerical or chronological designations and intended to continue indefinitely, such as a magazine, scholarly journal, or newspaper.\n\nSee also [blog post](https://blog.schema.org/2014/09/02/schema-org-support-for-bibliographic-relationships-and-periodicals/)."""
     Permit: NamedNode
     """A permit issued by an organization, e.g. a parking pass."""
     Person: NamedNode
@@ -2212,11 +2343,21 @@ Use properties from [[Organization]], [[subOrganization]]/[[parentOrganization]]
     PublicationEvent: NamedNode
     """A PublicationEvent corresponds indifferently to the event of publication for a CreativeWork of any type, e.g. a broadcast event, an on-demand event, a book/journal publication via a variety of delivery media."""
     PublicationIssue: NamedNode
-    """A part of a successively published publication such as a periodical or publication volume, often numbered, usually containing a grouping of works such as articles.\n\nSee also [blog post](http://blog.schema.org/2014/09/schemaorg-support-for-bibliographic_2.html)."""
+    """A part of a successively published publication such as a periodical or publication volume, often numbered, usually containing a grouping of works such as articles.\n\nSee also [blog post](https://blog-schema.org/2014/09/02/schema-org-support-for-bibliographic-relationships-and-periodicals/)."""
     PublicationVolume: NamedNode
-    """A part of a successively published publication such as a periodical or multi-volume work, often numbered. It may represent a time span, such as a year.\n\nSee also [blog post](http://blog.schema.org/2014/09/schemaorg-support-for-bibliographic_2.html)."""
+    """A part of a successively published publication such as a periodical or multi-volume work, often numbered. It may represent a time span, such as a year.\n\nSee also [blog post](https://blog-schema.org/2014/09/02/schema-org-support-for-bibliographic-relationships-and-periodicals/)."""
     Pulmonary: NamedNode
     """A specific branch of medical science that pertains to the study of the respiratory system and its respective disease states."""
+    PurchaseType: NamedNode
+    """Enumerates a purchase type for an item."""
+    PurchaseTypeLease: NamedNode
+    """This is a lease of an item."""
+    PurchaseTypeNewPurchase: NamedNode
+    """This is a purchase of a new item."""
+    PurchaseTypeTradeIn: NamedNode
+    """This is a trade-in for an item."""
+    PurchaseTypeUsedPurchase: NamedNode
+    """This is a purchase of a used item."""
     QAPage: NamedNode
     """A QAPage is a WebPage focussed on a specific Question and its Answer(s), e.g. in a question answering site or documenting Frequently Asked Questions (FAQs)."""
     QualitativeValue: NamedNode
@@ -2226,7 +2367,7 @@ Use properties from [[Organization]], [[subOrganization]]/[[parentOrganization]]
     QuantitativeValueDistribution: NamedNode
     """A statistical distribution of values."""
     Quantity: NamedNode
-    """Quantities such as distance, time, mass, weight, etc. Particular instances of say Mass are entities like '3 kg' or '4 milligrams'."""
+    """Quantities such as distance, time, mass, weight, etc. Particular instances of say Mass are strings like '3 kg' or '4 milligrams'."""
     Question: NamedNode
     """A specific question - e.g. from a user seeking answers online, or collected in a Frequently Asked Questions (FAQ) document."""
     Quiz: NamedNode
@@ -2296,7 +2437,7 @@ Use properties from [[Organization]], [[subOrganization]]/[[parentOrganization]]
     Registry: NamedNode
     """A registry-based study design."""
     RegularPrice: NamedNode
-    """Represents the regular price (typically the previous advertised price before a sale) of an offered product. Often displayed as a strike-through price."""
+    """Represents the regular price of an offered product. This is usually the advertised price before a temporary sale. Once the sale period ends the advertised price will go back to the regular price."""
     ReimbursementCap: NamedNode
     """The drug's cost represents the maximum reimbursement paid by an insurer for the drug."""
     RejectAction: NamedNode
@@ -2359,6 +2500,8 @@ A [[ReportageNewsArticle]] which goes deeper into analysis can also be marked wi
     """Indicates that the item is reserved and therefore not available."""
     Reservoir: NamedNode
     """A reservoir of water, typically an artificially created lake, like the Lake Kariba reservoir."""
+    ResetPasswordAction: NamedNode
+    """The action of resetting the password of a device or application."""
     Residence: NamedNode
     """The place where a person lives."""
     Resort: NamedNode
@@ -2421,7 +2564,7 @@ See also the <a href="/docs/hotels.html">dedicated document on the use of schema
     RiverBodyOfWater: NamedNode
     """A river (for example, the broad majestic Shannon)."""
     Role: NamedNode
-    """Represents additional information about a relationship or property. For example a Role can be used to say that a 'member' role linking some SportsTeam to a player occurred during a particular time period. Or that a Person's 'actor' role in a Movie was for some particular characterName. Such properties can be attached to a Role entity, which is then associated with the main entities using ordinary properties like 'member' or 'actor'.\n\nSee also [blog post](http://blog.schema.org/2014/06/introducing-role.html)."""
+    """Represents additional information about a relationship or property. For example a Role can be used to say that a 'member' role linking some SportsTeam to a player occurred during a particular time period. Or that a Person's 'actor' role in a Movie was for some particular characterName. Such properties can be attached to a Role entity, which is then associated with the main entities using ordinary properties like 'member' or 'actor'.\n\nSee also [blog post](https://blog.schema.org/2014/06/16/introducing-role/)."""
     RoofingContractor: NamedNode
     """A roofing contractor."""
     Room: NamedNode
@@ -2439,6 +2582,8 @@ See also the <a href="/docs/hotels.html">dedicated document on the use of schema
     """RsvpResponseType is an enumeration type whose instances represent responding to an RSVP request."""
     RsvpResponseYes: NamedNode
     """The invitee will attend."""
+    RuntimePlatform: NamedNode
+    """Specialized software environment that provides the essential infrastructure, libraries, and services required to execute a program."""
     SRP: NamedNode
     """Represents the suggested retail price ("SRP") of an offered product."""
     SafetyHealthAspect: NamedNode
@@ -2474,6 +2619,8 @@ For an [[AudioObject]] to be 'satire or parody content': Audio that was created 
     """A school."""
     SchoolDistrict: NamedNode
     """A School District is an administrative area for the administration of schools."""
+    ScreenCaptureDigitalSource: NamedNode
+    """Content coded as '<a href="https://cv.iptc.org/newscodes/digitalsourcetype/algorithmicMedia">algorithmic media</a>' using the IPTC <a href="https://cv.iptc.org/newscodes/digitalsourcetype/">digital source type</a> vocabulary."""
     ScreeningEvent: NamedNode
     """A screening of a movie or other video."""
     ScreeningHealthAspect: NamedNode
@@ -2506,22 +2653,30 @@ For an [[AudioObject]] to be 'satire or parody content': Audio that was created 
     """The act of taking money from a buyer in exchange for goods or services rendered. An agent sells an object, product, or service to a buyer for a price. Reciprocal of BuyAction."""
     SendAction: NamedNode
     """The act of physically/electronically dispatching an object for transfer from an origin to a destination. Related actions:\n\n* [[ReceiveAction]]: The reciprocal of SendAction.\n* [[GiveAction]]: Unlike GiveAction, SendAction does not imply the transfer of ownership (e.g. I can send you my laptop, but I'm not necessarily giving it to you)."""
+    SequentialArt: NamedNode
+    """An art forms that use images deployed in a specific order for the purpose of graphic storytelling (i.e., narration of graphic stories) or conveying information. Examples of SequentialArt are Franco-Belgian Bande Dessinée, Comics in the USA and 漫画 (Manga) in Japan."""
     Series: NamedNode
     """A Series in schema.org is a group of related items, typically but not necessarily of the same kind. See also [[CreativeWorkSeries]], [[EventSeries]]."""
     Service: NamedNode
     """A service provided by an organization, e.g. delivery service, print services, etc."""
     ServiceChannel: NamedNode
     """A means for accessing a service, e.g. a government office location, web site, or phone number."""
+    ServicePeriod: NamedNode
+    """ServicePeriod represents a duration with some constraints about cutoff time and business days. This is used e.g. in shipping for handling times or transit time."""
     SexualContentConsideration: NamedNode
     """The item contains sexually oriented content such as nudity, suggestive or explicit material, or related online services, or is intended to enhance sexual activity. Examples: Erotic videos or magazine, sexual enhancement devices, sex toys."""
     ShareAction: NamedNode
     """The act of distributing content to people for their amusement or edification."""
     SheetMusic: NamedNode
     """Printed music, as opposed to performed or recorded music."""
+    ShippingConditions: NamedNode
+    """ShippingConditions represent a set of constraints and information about the conditions of shipping a product. Such conditions may apply to only a subset of the products being shipped, depending on aspects of the product like weight, size, price, destination, and others. All the specified conditions must be met for this ShippingConditions to apply."""
     ShippingDeliveryTime: NamedNode
     """ShippingDeliveryTime provides various pieces of information about delivery times for shipping."""
     ShippingRateSettings: NamedNode
     """A ShippingRateSettings represents re-usable pieces of shipping information. It is designed for publication on an URL that may be referenced via the [[shippingSettingsLink]] property of an [[OfferShippingDetails]]. Several occurrences can be published, distinguished and matched (i.e. identified/referenced) by their different values for [[shippingLabel]]."""
+    ShippingService: NamedNode
+    """ShippingService represents the criteria used to determine if and how an offer could be shipped to a customer."""
     ShoeStore: NamedNode
     """A shoe store."""
     ShoppingCenter: NamedNode
@@ -2575,7 +2730,7 @@ For an [[AudioObject]] to be 'satire or parody content': Audio that was created 
     SpeakableSpecification: NamedNode
     """A SpeakableSpecification indicates (typically via [[xpath]] or [[cssSelector]]) sections of a document that are highlighted as particularly [[speakable]]. Instances of this type are expected to be used primarily as values of the [[speakable]] property."""
     SpecialAnnouncement: NamedNode
-    """A SpecialAnnouncement combines a simple date-stamped textual information update
+    r"""A SpecialAnnouncement combines a simple date-stamped textual information update
       with contextualized Web links and other structured data.  It represents an information update made by a
       locally-oriented organization, for example schools, pharmacies, healthcare providers,  community groups, police,
       local government.
@@ -2594,7 +2749,7 @@ Several kinds of information can be provided:
 
 We encourage the provision of "name", "text", "datePosted", "expires" (if appropriate), "category" and
 "url" as a simple baseline. It is important to provide a value for "category" where possible, most ideally as a well known
-URL from Wikipedia or Wikidata. In the case of the 2019-2020 Coronavirus pandemic, this should be "https://en.wikipedia.org/w/index.php?title=2019-20_coronavirus_pandemic" or "https://www.wikidata.org/wiki/Q81068910".
+URL from Wikipedia or Wikidata. In the case of the 2019-2020 Coronavirus pandemic, this should be "https://en.wikipedia.org/w/index.php?title=2019-20\_coronavirus\_pandemic" or "https://www.wikidata.org/wiki/Q81068910".
 
 For many of the possible properties, values can either be simple links or an inline description, depending on whether a summary is available. For a link, provide just the URL of the appropriate page as the property's value. For an inline description, use a [[WebContent]] type, and provide the url as a property of that, alongside at least a simple "[[text]]" summary of the page. It is
 unlikely that a single SpecialAnnouncement will need all of the possible properties simultaneously.
@@ -2666,6 +2821,8 @@ population, and does not imply that the population consists of people. For examp
     """Specifies that the customer receives a store credit as refund when returning a product."""
     StrengthTraining: NamedNode
     """Physical activity that is engaged in to improve muscle and bone strength. Also referred to as resistance training."""
+    StrikethroughPrice: NamedNode
+    """Represents the strikethrough price (the previous advertised price) of an offered product."""
     StructuredValue: NamedNode
     """Structured values are used when the value of a property has a more complex structure than simply being a textual value or a reference to another thing."""
     StudioAlbum: NamedNode
@@ -3108,7 +3265,7 @@ For an [[AudioObject]] to be 'transformed content': Part or all of the audio has
     Zoo: NamedNode
     """A zoo."""
     about: NamedNode
-    """The subject matter of the content."""
+    """The subject matter of an object."""
     abridged: NamedNode
     """Indicates whether the book is an abridged edition."""
     abstract: NamedNode
@@ -3126,9 +3283,9 @@ For an [[AudioObject]] to be 'transformed content': Part or all of the audio has
     accessCode: NamedNode
     """Password, PIN, or access code needed for delivery (e.g. from a locker)."""
     accessMode: NamedNode
-    """The human sensory perceptual system or cognitive faculty through which a person may process or perceive information. Values should be drawn from the [approved vocabulary](https://www.w3.org/2021/a11y-discov-vocab/latest/#accessMode-vocabulary)."""
+    """The human sensory perceptual system or cognitive faculty through which a person may process or perceive the intellectual content of a resource, not including any adaptations of the content (e.g., text alternatives for images). Values should be drawn from the [approved vocabulary](https://www.w3.org/2021/a11y-discov-vocab/latest/#accessMode-vocabulary)."""
     accessModeSufficient: NamedNode
-    """A list of single or combined accessModes that are sufficient to understand all the intellectual content of a resource. Values should be drawn from the [approved vocabulary](https://www.w3.org/2021/a11y-discov-vocab/latest/#accessModeSufficient-vocabulary)."""
+    """A list of single or combined access modes that are sufficient to understand all the intellectual content of a resource, including any adaptations. Values should be drawn from the [approved vocabulary](https://www.w3.org/2021/a11y-discov-vocab/latest/#accessModeSufficient-vocabulary)."""
     accessibilityAPI: NamedNode
     """Indicates that the resource is compatible with the referenced accessibility API. Values should be drawn from the [approved vocabulary](https://www.w3.org/2021/a11y-discov-vocab/latest/#accessibilityAPI-vocabulary)."""
     accessibilityControl: NamedNode
@@ -3165,6 +3322,8 @@ For an [[AudioObject]] to be 'transformed content': Part or all of the audio has
     """A sub property of object. The options subject to this action."""
     actionPlatform: NamedNode
     """The high level platform(s) where the Action can be performed for the given URL. To specify a specific application or operating system instance, use actionApplication."""
+    actionProcess: NamedNode
+    """Description of the process by which the action was performed."""
     actionStatus: NamedNode
     """Indicates the current disposition of the Action."""
     actionableFeedbackPolicy: NamedNode
@@ -3176,7 +3335,7 @@ For an [[AudioObject]] to be 'transformed content': Part or all of the audio has
     activityFrequency: NamedNode
     """How often one should engage in the activity."""
     actor: NamedNode
-    """An actor, e.g. in TV, radio, movie, video games etc., or in an event. Actors can be associated with individual items or with a series, episode, clip."""
+    """An actor (individual or a group), e.g. in TV, radio, movie, video games etc., or in an event. Actors can be associated with individual items or with a series, episode, clip."""
     actors: NamedNode
     """An actor, e.g. in TV, radio, movie, video games etc. Actors can be associated with individual items or with a series, episode, clip."""
     addOn: NamedNode
@@ -3196,11 +3355,11 @@ For an [[AudioObject]] to be 'transformed content': Part or all of the audio has
     address: NamedNode
     """Physical address of the item."""
     addressCountry: NamedNode
-    """The country. For example, USA. You can also provide the two-letter [ISO 3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1)."""
+    """The country. Recommended to be in 2-letter [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1) format, for example "US". For backward compatibility, a 3-letter [ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) country code such as "SGP" or a full country name such as "Singapore" can also be used."""
     addressLocality: NamedNode
     """The locality in which the street address is, and which is in the region. For example, Mountain View."""
     addressRegion: NamedNode
-    """The region in which the locality is, and which is in the country. For example, California or another appropriate first-level [Administrative division](https://en.wikipedia.org/wiki/List_of_administrative_divisions_by_country)."""
+    """The region in which the locality is, and which is in the country. For example, California or another appropriate first-level [Administrative division](https://en.wikipedia.org/wiki/List_of_administrative_divisions_by_country) such as the Province in Italy or Region in Germany."""
     administrationRoute: NamedNode
     """A route by which this drug may be administered, e.g. 'oral'."""
     advanceBookingRequirement: NamedNode
@@ -3217,6 +3376,8 @@ For an [[AudioObject]] to be 'transformed content': Part or all of the audio has
     """The direct performer or driver of the action (animate or inanimate). E.g. *John* wrote a book."""
     agentInteractionStatistic: NamedNode
     """The number of completed interactions for this entity, in a particular role (the 'agent'), in a particular action (indicated in the statistic), and in a particular context (i.e. interactionService)."""
+    aggregateElement: NamedNode
+    """Indicates a prototype of the elements in the list that is used to hold aggregate information (ratings, offers, etc.)."""
     aggregateRating: NamedNode
     """The overall rating, based on a collection of reviews or ratings, of the item."""
     aircraft: NamedNode
@@ -3278,7 +3439,7 @@ For an [[AudioObject]] to be 'transformed content': Part or all of the audio has
     applicationContact: NamedNode
     """Contact details for further information relevant to this job posting."""
     applicationDeadline: NamedNode
-    """The date at which the program stops collecting applications for the next enrollment cycle."""
+    """The date on which the program stops collecting applications for the next enrollment cycle. Flexible application deadlines (for example, a program with rolling admissions) can be described in a textual string, rather than as a DateTime."""
     applicationStartDate: NamedNode
     """The date at which the program begins collecting applications for the next enrollment cycle."""
     applicationSubCategory: NamedNode
@@ -3349,13 +3510,13 @@ ASINs are most commonly encoded as text strings, but the [asin] property support
     associatedArticle: NamedNode
     """A NewsArticle associated with the Media Object."""
     associatedClaimReview: NamedNode
-    """An associated [[ClaimReview]], related by specific common content, topic or claim. The expectation is that this property would be most typically used in cases where a single activity is conducting both claim reviews and media reviews, in which case [[relatedMediaReview]] would commonly be used on a [[ClaimReview]], while [[relatedClaimReview]] would be used on [[MediaReview]]."""
+    """An associated [[ClaimReview]], related by specific common content, topic or claim. The expectation is that this property would be most typically used in cases where a single activity is conducting both claim reviews and media reviews, in which case [[relatedMediaReview]] would commonly be used on a [[ClaimReview]], while [[associatedClaimReview]] would be used on [[MediaReview]]."""
     associatedDisease: NamedNode
     """Disease associated to this BioChemEntity. Such disease can be a MedicalCondition or a URL. If you want to add an evidence supporting the association, please use PropertyValue."""
     associatedMedia: NamedNode
     """A media object that encodes this CreativeWork. This property is a synonym for encoding."""
     associatedMediaReview: NamedNode
-    """An associated [[MediaReview]], related by specific common content, topic or claim. The expectation is that this property would be most typically used in cases where a single activity is conducting both claim reviews and media reviews, in which case [[relatedMediaReview]] would commonly be used on a [[ClaimReview]], while [[relatedClaimReview]] would be used on [[MediaReview]]."""
+    """An associated [[MediaReview]], related by specific common content, topic or claim. The expectation is that this property would be most typically used in cases where a single activity is conducting both claim reviews and media reviews, in which case [[relatedMediaReview]] would commonly be used on a [[ClaimReview]], while [[associatedClaimReview]] would be used on [[MediaReview]]."""
     associatedPathophysiology: NamedNode
     """If applicable, a description of the pathophysiology associated with the anatomical system, including potential abnormal changes in the mechanical, physical, and biochemical functions of the system."""
     associatedReview: NamedNode
@@ -3378,6 +3539,8 @@ ASINs are most commonly encoded as text strings, but the [asin] property support
     """The Organization responsible for authenticating the user's subscription. For example, many media apps require a cable/satellite provider to authenticate your subscription before playing media."""
     author: NamedNode
     """The author of this content or rating. Please note that author is special in that HTML 5 provides a special mechanism for indicating authorship via the rel tag. That is equivalent to this and may be used interchangeably."""
+    authorizedRepresentative: NamedNode
+    """An organization or person officially appointed to act on behalf of the manufacturer in a specific region or context."""
     availability: NamedNode
     """The availability of this item&#x2014;for example In stock, Out of stock, Pre-order, etc."""
     availabilityEnds: NamedNode
@@ -3566,6 +3729,8 @@ ASINs are most commonly encoded as text strings, but the [asin] property support
     """The catalog number for the release."""
     category: NamedNode
     """A category for the item. Greater signs or slashes can be used to informally indicate a category hierarchy."""
+    cause: NamedNode
+    """The cause of a medical condition."""
     causeOf: NamedNode
     """The condition, complication, symptom, sign, etc. caused."""
     ccRecipient: NamedNode
@@ -3654,6 +3819,8 @@ ASINs are most commonly encoded as text strings, but the [asin] property support
     """The text of the UserComment."""
     commentTime: NamedNode
     """The time at which the UserComment was made."""
+    companyRegistration: NamedNode
+    """The official registration information of a business including the organization that issued it such as Company House or Chamber of Commerce in form of a Certification."""
     competencyRequired: NamedNode
     """Knowledge, skill, ability or personal attribute that must be demonstrated by a person or other entity in order to do something such as earn an Educational Occupational Credential or understand a LearningResource."""
     competitor: NamedNode
@@ -3670,6 +3837,8 @@ ASINs are most commonly encoded as text strings, but the [asin] property support
     """Other anatomical structures to which this structure is connected."""
     constraintProperty: NamedNode
     """Indicates a property used as a constraint. For example, in the definition of a [[StatisticalVariable]]. The value is a property, either from within Schema.org or from other compatible (e.g. RDF) systems such as DataCommons.org or Wikidata.org. """
+    consumerNotice: NamedNode
+    """A consumer notice, such as a safety warning or mandatory information, related to the product."""
     contactOption: NamedNode
     """An option available on this contact point (e.g. a toll-free number or support for hearing-impaired callers)."""
     contactPoint: NamedNode
@@ -3816,6 +3985,8 @@ In the case of products, the country of origin of the product. The exact interpr
     """numvent - MECHANICAL VENTILATORS: Total number of ventilators available."""
     cvdNumVentUse: NamedNode
     """numventuse - MECHANICAL VENTILATORS IN USE: Total number of ventilators in use."""
+    data: NamedNode
+    """Data associated with the event, like for instance a log message."""
     dataFeedElement: NamedNode
     """An item within a data feed. Data feeds may have many elements."""
     dataset: NamedNode
@@ -3929,6 +4100,8 @@ Dateline summaries are oriented more towards human readers than towards automate
     """Statistical information about the spread of a disease, either as [[WebContent]], or
   described directly as a [[Dataset]], or the specific [[Observation]]s in the dataset. When a [[WebContent]] URL is
   provided, the page indicated might also contain more such markup."""
+    displayLocation: NamedNode
+    """The location at which an item can be viewed or experienced in-person."""
     dissolutionDate: NamedNode
     """The date that this organization was dissolved."""
     distance: NamedNode
@@ -4021,7 +4194,7 @@ This property should not be used where the nature of the alignment can be descri
     educationalUse: NamedNode
     """The purpose of a work in the context of education; for example, 'assignment', 'group work'."""
     elevation: NamedNode
-    """The elevation of a location ([WGS 84](https://en.wikipedia.org/wiki/World_Geodetic_System)). Values may be of the form 'NUMBER UNIT_OF_MEASUREMENT' (e.g., '1,000 m', '3,200 ft') while numbers alone should be assumed to be a value in meters."""
+    r"""The elevation of a location ([WGS 84](https://en.wikipedia.org/wiki/World_Geodetic_System)). Values may be of the form 'NUMBER UNIT\_OF\_MEASUREMENT' (e.g., '1,000 m', '3,200 ft') while numbers alone should be assumed to be a value in meters."""
     eligibilityToWorkRequirement: NamedNode
     """The legal requirements such as citizenship, visa and other documentation required for an applicant to this job."""
     eligibleCustomerType: NamedNode
@@ -4035,6 +4208,8 @@ This property should not be used where the nature of the alignment can be descri
     """
     eligibleTransactionVolume: NamedNode
     """The transaction volume, in a monetary unit, for which the offer or price specification is valid, e.g. for indicating a minimal purchasing volume, to express free shipping above a certain order volume, or to limit the acceptance of credit cards to purchases to a certain minimal amount."""
+    eligibleWithSupplier: NamedNode
+    """The supplier of the incentivized item/service for which the incentive is valid for such as a utility company, merchant, or contractor."""
     email: NamedNode
     """Email address."""
     embedUrl: NamedNode
@@ -4087,7 +4262,7 @@ Unregistered or niche encoding and file formats can be indicated instead via the
     """The volume swept by all of the pistons inside the cylinders of an internal combustion engine in a single movement. \n\nTypical unit code(s): CMQ for cubic centimeter, LTR for liters, INQ for cubic inches\n* Note 1: You can link to information about how the given value has been determined using the [[valueReference]] property.\n* Note 2: You can use [[minValue]] and [[maxValue]] to indicate ranges."""
     enginePower: NamedNode
     """The power of the vehicle's engine.
-    Typical unit code(s): KWT for kilowatt, BHP for brake horsepower, N12 for metric horsepower (PS, with 1 PS = 735,49875 W)\n\n* Note 1: There are many different ways of measuring an engine's power. For an overview, see  [http://en.wikipedia.org/wiki/Horsepower#Engine_power_test_codes](http://en.wikipedia.org/wiki/Horsepower#Engine_power_test_codes).\n* Note 2: You can link to information about how the given value has been determined using the [[valueReference]] property.\n* Note 3: You can use [[minValue]] and [[maxValue]] to indicate ranges."""
+    Typical unit code(s): KWT for kilowatt, BHP for brake horsepower, N12 for metric horsepower (PS, with 1 PS = 735,49875 W)\n\n* Note 1: There are many different ways of measuring an engine's power. For an overview, see  [http://en.wikipedia.org/wiki/Horsepower#Engine\\_power\\_test\\_codes](http://en.wikipedia.org/wiki/Horsepower#Engine_power_test_codes).\n* Note 2: You can link to information about how the given value has been determined using the [[valueReference]] property.\n* Note 3: You can use [[minValue]] and [[maxValue]] to indicate ranges."""
     engineType: NamedNode
     """The type of engine or engines powering the vehicle."""
     entertainmentBusiness: NamedNode
@@ -4103,7 +4278,9 @@ Unregistered or niche encoding and file formats can be indicated instead via the
     equal: NamedNode
     """This ordering relation for qualitative values indicates that the subject is equal to the object."""
     error: NamedNode
-    """For failed actions, more information on the cause of the failure."""
+    """For failed actions, more information on the cause of the failure. Consider using the Error type."""
+    errorCode: NamedNode
+    """Application or platform dependant error code."""
     estimatedCost: NamedNode
     """The estimated cost of the supply or supplies consumed when performing instructions."""
     estimatedFlightDuration: NamedNode
@@ -4172,6 +4349,8 @@ Unregistered or niche encoding and file formats can be indicated instead via the
     """Date the content expires and is no longer useful or available. For example a [[VideoObject]] or [[NewsArticle]] whose availability or relevance is time-limited, a [[ClaimReview]] fact check whose publisher wants to indicate that it may no longer be relevant (or helpful to highlight) after some date, or a [[Certification]] the validity has expired."""
     expressedIn: NamedNode
     """Tissue, organ, biological sample, etc in which activity of this gene has been observed experimentally. For example brain, digestive system."""
+    extendedAddress: NamedNode
+    """An address extension such as an apartment number, C/O or alternative name."""
     familyName: NamedNode
     """Family name. In the U.S., the last name of a Person."""
     fatContent: NamedNode
@@ -4242,6 +4421,8 @@ Typical unit code(s): MTK for square meter, FTK for square foot, or YDK for squa
     """The distance traveled per unit of fuel used; most commonly miles per gallon (mpg) or kilometers per liter (km/L).\n\n* Note 1: There are unfortunately no standard unit codes for miles per gallon or kilometers per liter. Use [[unitText]] to indicate the unit of measurement, e.g. mpg or km/L.\n* Note 2: There are two ways of indicating the fuel consumption, [[fuelConsumption]] (e.g. 8 liters per 100 km) and [[fuelEfficiency]] (e.g. 30 miles per gallon). They are reciprocal.\n* Note 3: Often, the absolute value is useful only when related to driving speed ("at 80 km/h") or usage pattern ("city traffic"). You can use [[valueReference]] to link the value for the fuel economy to another value."""
     fuelType: NamedNode
     """The type of fuel suitable for the engine or engines of the vehicle. If the vehicle has only one engine, this property can be attached directly to the vehicle."""
+    fulfillmentType: NamedNode
+    """Type of fulfillment applicable to the [[ShippingService]]."""
     functionalClass: NamedNode
     """The degree of mobility the joint allows."""
     fundedItem: NamedNode
@@ -4267,7 +4448,7 @@ Typical unit code(s): MTK for square meter, FTK for square foot, or YDK for squa
     gameTip: NamedNode
     """Links to tips, tactics, etc."""
     gender: NamedNode
-    """Gender of something, typically a [[Person]], but possibly also fictional characters, animals, etc. While https://schema.org/Male and https://schema.org/Female may be used, text strings are also acceptable for people who do not identify as a binary gender. The [[gender]] property can also be used in an extended sense to cover e.g. the gender of sports teams. As with the gender of individuals, we do not try to enumerate all possibilities. A mixed-gender [[SportsTeam]] can be indicated with a text value of "Mixed"."""
+    """Gender of something, typically a [[Person]], but possibly also fictional characters, animals, etc. While https://schema.org/Male and https://schema.org/Female may be used, text strings are also acceptable for people who are not a binary gender. The [[gender]] property can also be used in an extended sense to cover e.g. the gender of sports teams. As with the gender of individuals, we do not try to enumerate all possibilities. A mixed-gender [[SportsTeam]] can be indicated with a text value of "Mixed"."""
     genre: NamedNode
     """Genre of the creative work, broadcast channel or group."""
     geo: NamedNode
@@ -4338,7 +4519,11 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     guidelineSubject: NamedNode
     """The medical conditions, treatments, etc. that are the subject of the guideline."""
     handlingTime: NamedNode
-    """The typical delay between the receipt of the order and the goods either leaving the warehouse or being prepared for pickup, in case the delivery method is on site pickup. Typical properties: minValue, maxValue, unitCode (d for DAY).  This is by common convention assumed to mean business days (if a unitCode is used, coded as "d"), i.e. only counting days when the business normally operates."""
+    """The typical delay between the receipt of the order and the goods either leaving the warehouse or being prepared for pickup, in case the delivery method is on site pickup.
+
+In the context of [[ShippingDeliveryTime]], Typical properties: minValue, maxValue, unitCode (d for DAY).  This is by common convention assumed to mean business days (if a unitCode is used, coded as "d"), i.e. only counting days when the business normally operates.
+
+In the context of [[ShippingService]], use the [[ServicePeriod]] format, that contains the same information in a structured form, with cut-off time, business days and duration."""
     hasAdultConsideration: NamedNode
     """Used to tag an item to be intended or suitable for consumption or use by adults only."""
     hasBioChemEntityPart: NamedNode
@@ -4363,6 +4548,8 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """Method used for delivery or shipping."""
     hasDigitalDocumentPermission: NamedNode
     """A permission related to the access to this document (e.g. permission to read or write an electronic document). For a public document, specify a grantee with an Audience with audienceType equal to "public"."""
+    hasDigitalProductPassport: NamedNode
+    """A link to a Digital Product Passport (DPP) or a digital record detailing the lifecycle, sustainability, and compliance data for this product or offer. This may be a direct URL, a GS1 Digital Link URI, or a nested DigitalProductPassport object. Note: This property is aligned with the IANA 'dpp' link relation and the GS1 Web Vocabulary 'dpp' link type."""
     hasDriveThroughService: NamedNode
     """Indicates whether some facility (e.g. [[FoodEstablishment]], [[CovidTestingFacility]]) offers a service that can be used by driving through in a car. In the case of [[CovidTestingFacility]] such facilities could potentially help with social distancing from other potentially-infected users."""
     hasEnergyConsumptionDetails: NamedNode
@@ -4370,7 +4557,7 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     hasEnergyEfficiencyCategory: NamedNode
     """Defines the energy efficiency Category (which could be either a rating out of range of values or a yes/no certification) for a product according to an international energy efficiency standard."""
     hasGS1DigitalLink: NamedNode
-    """The <a href="https://www.gs1.org/standards/gs1-digital-link">GS1 digital link</a> associated with the object. This URL should conform to the particular requirements of digital links. The link should only contain the Application Identifiers (AIs) that are relevant for the entity being annotated, for instance a [[Product]] or an [[Organization]], and for the correct granularity. In particular, for products:<ul><li>A Digital Link that contains a serial number (AI <code>21</code>) should only be present on instances of [[IndividualProduct]]</li><li>A Digital Link that contains a lot number (AI <code>10</code>) should be annotated as [[SomeProduct]] if only products from that lot are sold, or [[IndividualProduct]] if there is only a specific product.</li><li>A Digital Link that contains a global model number (AI <code>8013</code>)  should be attached to a [[Product]] or a [[ProductModel]].</li></ul> Other item types should be adapted similarly."""
+    """The <a href="https://www.gs1.org/standards/gs1-digital-link">GS1 digital link</a> associated with the object. This URL should conform to the particular requirements of digital links. The link should only contain the Application Identifiers (AIs) that are relevant for the entity being annotated, for instance a [[Product]] or an [[Organization]], and for the correct granularity. In particular, for products:<ul><li>A Digital Link that contains a serial number (AI <code>21</code>) should only be present on instances of [[IndividualProduct]]</li><li>A Digital Link that contains a lot number (AI <code>10</code>) should be annotated as [[SomeProducts]] if only products from that lot are sold, or [[IndividualProduct]] if there is only a specific product.</li><li>A Digital Link that contains a global model number (AI <code>8013</code>) should be attached to a [[Product]] or a [[ProductModel]].</li></ul> Other item types should be adapted similarly."""
     hasHealthAspect: NamedNode
     """Indicates the aspect or aspects specifically addressed in some [[HealthTopicContent]]. For example, that the content is an overview, or that it talks about treatment, self-care, treatments or their side-effects."""
     hasMap: NamedNode
@@ -4397,10 +4584,18 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """Points-of-Sales operated by the organization or person."""
     hasPart: NamedNode
     """Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense)."""
+    hasParticipationOffer: NamedNode
+    """An offer to participate in the event, for example, Call for Proposals, Call for Speakers, or Call for Performers."""
     hasProductReturnPolicy: NamedNode
     """Indicates a ProductReturnPolicy that may be applicable."""
     hasRepresentation: NamedNode
     """A common representation such as a protein sequence or chemical structure for this entity. For images use schema.org/image."""
+    hasShippingService: NamedNode
+    """Specification of a shipping service offered by the organization."""
+    hasSponsorshipOffer: NamedNode
+    """An offer to sponsor the event, for example, Sponsorship Prospectus, Sponsorship Opportunities, or Sponsor Packages."""
+    hasStore: NamedNode
+    """An eCommerce store part of an online marketplace."""
     hasTierBenefit: NamedNode
     """A member benefit for a particular tier of a loyalty program."""
     hasTierRequirement: NamedNode
@@ -4482,6 +4677,8 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """An image of the item. This can be a [[URL]] or a fully described [[ImageObject]]."""
     imagingTechnique: NamedNode
     """Imaging technique used."""
+    importer: NamedNode
+    """An organization or person who imports the product into a specific market or region."""
     inAlbum: NamedNode
     """The album to which this recording belongs."""
     inBroadcastLineup: NamedNode
@@ -4504,10 +4701,95 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """Are in-store returns offered? (For more advanced return methods use the [[returnMethod]] property.)"""
     inSupportOf: NamedNode
     """Qualification, candidature, degree, application that Thesis supports."""
+    incentiveAmount: NamedNode
+    """Describes the amount that can be redeemed from this incentive.
+    
+<p>[[QuantitativeValue]]: Use this for incentives based on price (either raw amount or percentage-based). For a raw amount example, "You can claim $2,500 - $7,500 from the total cost of installation" would be represented as the following:</p>
+    {
+        "@type": "QuantitativeValue",
+        “minValue”: 2500,
+        “maxValue”: 7500,
+        "unitCode": "USD"
+    }
+<p>[[QuantitativeValue]] can also be used for percentage amounts. In such cases, value is used to represent the incentive’s percentage, while maxValue represents a limit (if one exists) to that incentive. The unitCode should be 'P1' and the unitText should be '%', while valueReference should be used for holding the currency type. For example, "You can claim up to 30% of the total cost of installation, up to a maximum of $7,500" would be:</p>
+    {
+        "@type": "QuantitativeValue",
+        "value": 30,
+        "unitCode": "P1",
+        "unitText": "%",
+        “maxValue”: 7500,
+        “valueReference”: “USD”
+    }
+<p>[[UnitPriceSpecification]]: Use this for incentives that are based on amounts rather than price. For example, a net metering rebate that pays $10/kWh, up to $1,000:</p>
+    {
+        "@type": "UnitPriceSpecification",
+        "price": 10,
+        "priceCurrency": "USD",
+        "referenceQuantity": 1,
+        "unitCode": "DO3",
+        "unitText": "kw/h",
+        "maxPrice": 1000,
+        "description": "$10 / kwh up to $1000"
+    }
+<p>[[LoanOrCredit]]: Use for incentives that are loan based. For example, a loan of $4,000 - $50,000 with a repayment term of 10 years, interest free would look like:</p>
+    {
+        "@type": "LoanOrCredit",
+        "loanTerm": {
+                "@type":"QuantitativeValue",
+                "value":"10",
+                "unitCode": "ANN"
+            },
+        "amount":[
+            {
+                "@type": "QuantitativeValue",
+                "Name":"fixed interest rate",
+                "value":"0",
+            },
+        ],
+        "amount":[
+            {
+                "@type": "MonetaryAmount",
+                "Name":"min loan amount",
+                "value":"4000",
+                "currency":"CAD"
+            },
+            {
+                "@type": "MonetaryAmount",
+                "Name":"max loan amount",
+                "value":"50000",
+                "currency":"CAD"
+            }
+        ],
+    }
+
+In summary: <ul><li>Use [[QuantitativeValue]] for absolute/percentage-based incentives applied on the price of a good/service.</li>
+<li>Use [[UnitPriceSpecification]] for incentives based on a per-unit basis (e.g. net metering).</li>
+<li>Use [[LoanOrCredit]] for loans/credits.</li>
+</ul>."""
     incentiveCompensation: NamedNode
     """Description of bonus and commission compensation aspects of the job."""
+    incentiveStatus: NamedNode
+    """The status of the incentive (active, on hold, retired, etc.)."""
+    incentiveType: NamedNode
+    """The type of incentive offered (tax credit/rebate, tax deduction, tax waiver, subsidies, etc.)."""
     incentives: NamedNode
     """Description of bonus and commission compensation aspects of the job."""
+    incentivizedItem: NamedNode
+    """The type or specific product(s) and/or service(s) being incentivized.
+<p>DefinedTermSets are used for product and service categories such as the United Nations Standard Products and Services Code:</p>
+    {
+        "@type": "DefinedTerm",
+        "inDefinedTermSet": "https://www.unspsc.org/",
+        "termCode": "261315XX",
+        "name": "Photovoltaic module"
+    }
+
+<p>For a specific product or service, use the Product type:</p>
+    {
+        "@type": "Product",
+        "name": "Kenmore White 17" Microwave",
+    }
+For multiple different incentivized items, use multiple [[DefinedTerm]] or [[Product]]."""
     includedComposition: NamedNode
     """Smaller compositions included in this work (e.g. a movement in a symphony)."""
     includedDataCatalog: NamedNode
@@ -4526,6 +4808,17 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """Networks covered by this plan."""
     includesObject: NamedNode
     """This links to a node or nodes indicating the exact quantity of the products included in  an [[Offer]] or [[ProductCollection]]."""
+    incomeLimit: NamedNode
+    """Optional. Income limit for which the incentive is applicable for.
+    
+<p>If MonetaryAmount is specified, this should be based on annualized income (e.g. if an incentive is limited to those making <$114,000 annually):</p>
+    {
+        "@type": "MonetaryAmount",
+        "maxValue": 114000,
+        "currency": "USD",
+    }
+
+Use Text for incentives that are limited based on other criteria, for example if an incentive is only available to recipients making 120% of the median poverty income in their area."""
     increasesRiskOf: NamedNode
     """The condition, complication, etc. influenced by this factor."""
     industry: NamedNode
@@ -4597,6 +4890,8 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """True if the broadcast is of a live event."""
     isLocatedInSubcellularLocation: NamedNode
     """Subcellular location where this BioChemEntity is located; please use PropertyValue if you want to include any evidence."""
+    isOftenBoughtWith: NamedNode
+    """Indicates a product that is often bought with the described product."""
     isPartOf: NamedNode
     """Indicates an item or CreativeWork that this item, or CreativeWork (in some sense), is part of."""
     isPartOfBioChemEntity: NamedNode
@@ -4611,6 +4906,8 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """Whether the 3DModel allows resizing. For example, room layout applications often do not allow 3DModel elements to be resized to reflect reality."""
     isSimilarTo: NamedNode
     """A pointer to another, functionally similar product (or multiple products)."""
+    isStoreOn: NamedNode
+    """The eCommerce marketplace this online store is on."""
     isTierOf: NamedNode
     """The member program this tier is a part of."""
     isUnlabelledFallback: NamedNode
@@ -4653,6 +4950,8 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """Current location of the item."""
     itemOffered: NamedNode
     """An item being offered (or demanded). The transactional nature of the offer or demand is documented using [[businessFunction]], e.g. sell, lease etc. While several common expected types are listed explicitly in this definition, others can be used. Using a second type, such as Product or a subtype of Product, can clarify the nature of the offer."""
+    itemPopularity: NamedNode
+    """A measure of the relative popularity or sales rank of the offer within a marketplace, catalog, or platform (e.g. a platform-specific bestseller ranking or sales rank). This property is intended for platform-level or catalog-wide comparative rankings rather than self-asserted promotional claims."""
     itemReviewed: NamedNode
     """The item that is being reviewed/rated."""
     itemShipped: NamedNode
@@ -4663,6 +4962,8 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """Systematic method of naming chemical compounds as recommended by the International Union of Pure and Applied Chemistry (IUPAC)."""
     jobBenefits: NamedNode
     """Description of benefits associated with the job."""
+    jobDuration: NamedNode
+    """The expected duration of an employment offer as advertised by the employer. Relevant for job postings that have a clearly defined period in mind such as seasonal work, substitutes for maternal leave or any other temporary employment."""
     jobImmediateStart: NamedNode
     """An indicator as to whether a position is available for an immediate start."""
     jobLocation: NamedNode
@@ -4701,20 +5002,36 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """The predominant type or kind characterizing the learning resource. For example, 'presentation', 'handout'."""
     leaseLength: NamedNode
     """Length of the lease for some [[Accommodation]], either particular to some [[Offer]] or in some cases intrinsic to the property."""
+    legalAddress: NamedNode
+    """The legal address of an organization which acts as the officially registered address used for legal and tax purposes. The legal address can be different from the place of operations of a business and other addresses can be part of an organization."""
     legalName: NamedNode
     """The official name of the organization, e.g. the registered company name."""
+    legalRepresentative: NamedNode
+    """One or multiple persons who represent this organization legally such as CEO or sole administrator."""
     legalStatus: NamedNode
     """The drug or supplement's legal status, including any controlled substance schedules that apply."""
+    legislationAmends: NamedNode
+    """Another legislation that this legislation amends, introducing legal changes."""
     legislationApplies: NamedNode
     """Indicates that this legislation (or part of a legislation) somehow transfers another legislation in a different legislative context. This is an informative link, and it has no legal value. For legally-binding links of transposition, use the <a href="/legislationTransposes">legislationTransposes</a> property. For example an informative consolidated law of a European Union's member state "applies" the consolidated version of the European Directive implemented in it."""
     legislationChanges: NamedNode
     """Another legislation that this legislation changes. This encompasses the notions of amendment, replacement, correction, repeal, or other types of change. This may be a direct change (textual or non-textual amendment) or a consequential or indirect change. The property is to be used to express the existence of a change relationship between two acts rather than the existence of a consolidated version of the text that shows the result of the change. For consolidation relationships, use the <a href="/legislationConsolidates">legislationConsolidates</a> property."""
+    legislationCommences: NamedNode
+    """Another legislation that this one sets into force."""
     legislationConsolidates: NamedNode
     """Indicates another legislation taken into account in this consolidated legislation (which is usually the product of an editorial process that revises the legislation). This property should be used multiple times to refer to both the original version or the previous consolidated version, and to the legislations making the change."""
+    legislationCorrects: NamedNode
+    """Another legislation in which this one introduces textual changes, like correction of spelling mistakes, with no legal impact (for modifications that have legal impact, use <a href="/legislationAmends">legislationAmends</a>)."""
+    legislationCountersignedBy: NamedNode
+    """The person or organization that countersigned the legislation. Depending on the legal context, a countersignature can indicate that the signed authority undertakes to assume responsibility for texts emanating from a person who is inviolable and irresponsible, (for example a King, Grand Duc or President), or that the authority is in charge of the implementation of the text."""
     legislationDate: NamedNode
     """The date of adoption or signature of the legislation. This is the date at which the text is officially aknowledged to be a legislation, even though it might not even be published or in force."""
+    legislationDateOfApplicability: NamedNode
+    """The date at which the Legislation becomes applicable. This can sometimes be distinct from the date of entry into force : a text may come in force today, and state it will become applicable in 3 months."""
     legislationDateVersion: NamedNode
     """The point-in-time at which the provided description of the legislation is valid (e.g.: when looking at the law on the 2016-04-07 (= dateVersion), I get the consolidation of 2015-04-12 of the "National Insurance Contributions Act 2015")"""
+    legislationEnsuresImplementationOf: NamedNode
+    """Indicates that this Legislation ensures the implementation of another Legislation, for example by modifying national legislations so that they do not contradict to an EU regulation or decision. This implies a legal meaning. Transpositions of EU Directive should be captured with <a href="/legislationTransposes">legislationTransposes</a>."""
     legislationIdentifier: NamedNode
     """An identifier for the legislation. This can be either a string-based identifier, like the CELEX at EU level or the NOR in France, or a web-based, URL/URI identifier, like an ELI (European Legislation Identifier) or an URN-Lex."""
     legislationJurisdiction: NamedNode
@@ -4725,6 +5042,8 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """The legal value of this legislation file. The same legislation can be written in multiple files with different legal values. Typically a digitally signed PDF have a "stronger" legal value than the HTML file of the same act."""
     legislationPassedBy: NamedNode
     """The person or organization that originally passed or made the law: typically parliament (for primary legislation) or government (for secondary legislation). This indicates the "legal author" of the law, as opposed to its physical author."""
+    legislationRepeals: NamedNode
+    """Another legislation that this legislation repeals (cancels, abrogates)."""
     legislationResponsible: NamedNode
     """An individual or organization that has some kind of responsibility for the legislation. Typically the ministry who is/was in charge of elaborating the legislation, or the adressee for potential questions about the legislation once it is published."""
     legislationTransposes: NamedNode
@@ -4743,6 +5062,8 @@ Note also that this is a definition for how to include GTINs in Schema.org data,
     """The individual who adds lettering, including speech balloons and sound effects, to artwork."""
     license: NamedNode
     """A license document that applies to this content, typically indicated by URL."""
+    lifeEvent: NamedNode
+    """A life event like baptism, communions, Bar Mitzvahs, Aqiqah, Namakarana, Miyamairi, burial, ...."""
     line: NamedNode
     """A line is a point-to-point path consisting of two or more points. A line is expressed as a series of two or more point objects separated by space."""
     linkRelationship: NamedNode
@@ -4841,7 +5162,7 @@ The [[measurementTechnique]] property helps when extra clarification is needed a
 
 For example, if [[variableMeasured]] is: molecule concentration, [[measurementTechnique]] could be: "mass spectrometry" or "nmr spectroscopy" or "colorimetry" or "immunofluorescence". If the [[variableMeasured]] is "depression rating", the [[measurementTechnique]] could be "Zung Scale" or "HAM-D" or "Beck Depression Inventory". 
 
-If there are several [[variableMeasured]] properties recorded for some given data object, use a [[PropertyValue]] for each [[variableMeasured]] and attach the corresponding [[measurementTechnique]]. The value can also be from an enumeration, organized as a [[MeasurementMetholdEnumeration]]."""
+If there are several [[variableMeasured]] properties recorded for some given data object, use a [[PropertyValue]] for each [[variableMeasured]] and attach the corresponding [[measurementTechnique]]. The value can also be from an enumeration, organized as a [[MeasurementMethodEnum]]."""
     mechanismOfAction: NamedNode
     """The specific biochemical interaction through which this drug or supplement produces its pharmacological effect."""
     mediaAuthenticityCategory: NamedNode
@@ -4890,6 +5211,8 @@ If there are several [[variableMeasured]] properties recorded for some given dat
     """The lowest price if the price is a range."""
     minValue: NamedNode
     """The lower value of some characteristic or property."""
+    minimumOrderValue: NamedNode
+    """The minimum order value required for this shipping rate to apply."""
     minimumPaymentDue: NamedNode
     """The minimum payment required at this time."""
     missionCoveragePrioritiesPolicy: NamedNode
@@ -4955,7 +5278,7 @@ The property values can be expressed either as unstructured text (repeated as ne
     nerveMotor: NamedNode
     """The neurological pathway extension that involves muscle control."""
     netWorth: NamedNode
-    """The total financial value of the person as calculated by subtracting assets from liabilities."""
+    """The total financial value of the person as calculated by subtracting the total value of liabilities from the total value of assets."""
     newsUpdatesAndGuidelines: NamedNode
     """Indicates a page with news updates and guidelines. This could often be (but is not required to be) the main page containing [[SpecialAnnouncement]] markup on a site."""
     nextItem: NamedNode
@@ -4978,6 +5301,8 @@ The property values can be expressed either as unstructured text (repeated as ne
     """The number of children staying in the unit."""
     numConstraints: NamedNode
     """Indicates the number of constraints property values defined for a particular [[ConstraintNode]] such as [[StatisticalVariable]]. This helps applications understand if they have access to a sufficiently complete description of a [[StatisticalVariable]] or other construct that is defined using properties on template-style nodes."""
+    numItems: NamedNode
+    """Limits the number of items being shipped for which these conditions apply."""
     numTracks: NamedNode
     """The number of tracks in this album or playlist."""
     numberOfAccommodationUnits: NamedNode
@@ -5076,10 +5401,14 @@ Note: for historical reasons, any textual label and formal code provided as a li
     """The current status of the order item."""
     orderNumber: NamedNode
     """The identifier of the transaction."""
+    orderPercentage: NamedNode
+    """Value representing the fraction of the value of the order that is charged as shipping cost. Example: 0.10 would mean shipping rate is 10% of the total order value."""
     orderQuantity: NamedNode
     """The number of the item ordered. If the property is not set, assume the quantity is one."""
     orderStatus: NamedNode
     """The current status of the order."""
+    orderValue: NamedNode
+    """Minimum and maximum order value for which these shipping conditions are valid."""
     orderedItem: NamedNode
     """The item ordered."""
     organizer: NamedNode
@@ -5098,10 +5427,12 @@ Note: for historical reasons, any textual label and formal code provided as a li
     """The date and time of obtaining the product."""
     ownedThrough: NamedNode
     """The date and time of giving up ownership on the product."""
+    owner: NamedNode
+    """A person or organization who owns this Thing."""
     ownershipFundingInfo: NamedNode
     """For an [[Organization]] (often but not necessarily a [[NewsMediaOrganization]]), a description of organizational ownership structure; funding and grants. In a news/media setting, this is with particular reference to editorial independence.   Note that the [[funder]] is also available and can be used to make basic funder information machine-readable."""
     owns: NamedNode
-    """Products owned by the organization or person."""
+    """Things owned by the organization or person."""
     pageEnd: NamedNode
     """The page on which the work ends; for example "138" or "xvi"."""
     pageStart: NamedNode
@@ -5284,7 +5615,7 @@ The property values can be expressed either as unstructured text (repeated as ne
     priceSpecification: NamedNode
     """One or more detailed price specifications, indicating the unit price and delivery or payment charges."""
     priceType: NamedNode
-    """Defines the type of a price specified for an offered product, for example a list price, a (temporary) sale price or a manufacturer suggested retail price. If multiple prices are specified for an offer the [[priceType]] property can be used to identify the type of each such specified price. The value of priceType can be specified as a value from enumeration PriceTypeEnumeration or as a free form text string for price types that are not already predefined in PriceTypeEnumeration."""
+    """Defines the type of a price specified for an offered product, for example a list price, a (temporary) sale price or a manufacturer suggested retail price. If multiple prices are specified for an offer the [[priceType]] property can be used to identify the type of each such specified price. The value of priceType can be specified as a value from enumeration PriceTypeEnumeration or, a UN/EDIFACT 5387 code, or as a free form text string for price types that are not already predefined in PriceTypeEnumeration."""
     priceValidUntil: NamedNode
     """The date after which the price is no longer available."""
     primaryImageOfPage: NamedNode
@@ -5341,6 +5672,11 @@ The property values can be expressed either as unstructured text (repeated as ne
     """The computer programming language."""
     programmingModel: NamedNode
     """Indicates whether API is managed or unmanaged."""
+    pronouns: NamedNode
+    """A short string listing or describing pronouns for a person. Typically the person concerned is the best authority as pronouns are a critical part of personal identity and expression. Publishers and consumers of this information are reminded to treat this data responsibly, take country-specific laws related to gender expression into account, and be wary of out-of-date data and drawing unwarranted inferences about the person being described.
+
+In English, formulations such as "they/them", "she/her", and "he/him" are commonly used online and can also be used here. We do not intend to enumerate all possible micro-syntaxes in all languages. More structured and well-defined external values for pronouns can be referenced using the [[StructuredValue]] or [[DefinedTerm]] values.
+"""
     propertyID: NamedNode
     """A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be
 (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3)
@@ -5371,7 +5707,7 @@ Standards bodies should promote a standard prefix for the identifiers of propert
     publishedOn: NamedNode
     """A broadcast service associated with the publication event."""
     publisher: NamedNode
-    """The publisher of the creative work."""
+    """The publisher of the article in question."""
     publisherImprint: NamedNode
     """The publishing division which published the comic."""
     publishingPrinciples: NamedNode
@@ -5381,8 +5717,14 @@ While such policies are most typically expressed in natural language, sometimes 
 """
     purchaseDate: NamedNode
     """The date the item, e.g. vehicle, was purchased by the current owner."""
+    purchasePriceLimit: NamedNode
+    """Optional. The maximum price the item can have and still qualify for this offer."""
+    purchaseType: NamedNode
+    """Optional. The type of purchase the consumer must make in order to qualify for this incentive."""
     qualifications: NamedNode
     """Specific qualifications required for this role or Occupation."""
+    qualifiedExpense: NamedNode
+    """Optional. The types of expenses that are covered by the incentive. For example some incentives are only for the goods (tangible items) but the services (labor) are excluded."""
     quarantineGuidelines: NamedNode
     """Guidelines about quarantine rules, e.g. in the context of a pandemic."""
     query: NamedNode
@@ -5412,7 +5754,7 @@ While such policies are most typically expressed in natural language, sometimes 
     recipeCuisine: NamedNode
     """The cuisine of the recipe (for example, French or Ethiopian)."""
     recipeIngredient: NamedNode
-    """A single ingredient used in the recipe, e.g. sugar, flour or garlic."""
+    """An ingredient or ordered list of ingredients and potentially quantities used in the recipe, e.g. 1 cup of sugar, flour or garlic.  The ingredients can be represented as free text or more structured values."""
     recipeInstructions: NamedNode
     """A step in making the recipe, in the form of a single item (document, video, etc.) or an ordered list with HowToStep and/or HowToSection items."""
     recipeYield: NamedNode
@@ -5439,6 +5781,10 @@ While such policies are most typically expressed in natural language, sometimes 
     """The composition this track is a recording of."""
     recourseLoan: NamedNode
     """The only way you get the money back in the event of default is the security. Recourse is where you still have the opportunity to go back to the borrower for the rest of the money."""
+    recycledContentPercentage: NamedNode
+    """The percentage of recycled material in the product."""
+    referee: NamedNode
+    """An official who watches a game or match closely to enforce the rules and arbitrate on matters arising from the play such as referees, umpires or judges. The name of the effective function can vary according to the sport."""
     referenceQuantity: NamedNode
     """The reference quantity for which a certain price applies, e.g. 1 EUR per 4 kWh of electricity. This property is a replacement for unitOfMeasurement for the advanced cases where the price does not relate to a standard unit."""
     referencesOrder: NamedNode
@@ -5614,6 +5960,8 @@ While such policies are most typically expressed in natural language, sometimes 
     """A season in a media series."""
     seasonNumber: NamedNode
     """Position of the season within an ordered group of seasons."""
+    seasonalOverride: NamedNode
+    """Limited period during which these shipping conditions apply."""
     seasons: NamedNode
     """A season in a media series."""
     seatNumber: NamedNode
@@ -5676,6 +6024,8 @@ While such policies are most typically expressed in natural language, sometimes 
     """The [SHA-2](https://en.wikipedia.org/wiki/SHA-2) SHA256 hash of the content of the item. For example, a zero-length input has value 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'."""
     sharedContent: NamedNode
     """A CreativeWork such as an image, video, or audio clip shared as part of this posting."""
+    shippingConditions: NamedNode
+    """The conditions (constraints, price) applicable to the [[ShippingService]]."""
     shippingDestination: NamedNode
     """indicates (possibly multiple) shipping destinations. These can be defined in several ways, e.g. postalCode ranges."""
     shippingDetails: NamedNode
@@ -5709,13 +6059,13 @@ While such policies are most typically expressed in natural language, sometimes 
     sizeSystem: NamedNode
     """The size system used to identify a product's size. Typically either a standard (for example, "GS1" or "ISO-EN13402"), country code (for example "US" or "JP"), or a measuring system (for example "Metric" or "Imperial")."""
     skills: NamedNode
-    """A statement of knowledge, skill, ability, task or any other assertion expressing a competency that is desired or required to fulfill this role or to work in this occupation."""
+    """A statement of knowledge, skill, ability, task or any other assertion expressing a competency that is either claimed by a person, an organization or desired or required to fulfill a role or to work in an occupation."""
     sku: NamedNode
     """The Stock Keeping Unit (SKU), i.e. a merchant-specific identifier for a product or service, or the product to which the offer refers."""
     slogan: NamedNode
     """A slogan or motto associated with the item."""
     smiles: NamedNode
-    """A specification in form of a line notation for describing the structure of chemical species using short ASCII strings.  Double bond stereochemistry \\ indicators may need to be escaped in the string in formats where the backslash is an escape character."""
+    r"""A specification in form of a line notation for describing the structure of chemical species using short ASCII strings.  Double bond stereochemistry \ indicators may need to be escaped in the string in formats where the backslash is an escape character."""
     smokingAllowed: NamedNode
     """Indicates whether it is allowed to smoke in the place, e.g. in the restaurant, hotel or hotel room."""
     sodiumContent: NamedNode
@@ -5728,6 +6078,8 @@ While such policies are most typically expressed in natural language, sometimes 
     """Component dependency requirements for application. This includes runtime environments and shared libraries that are not included in the application distribution package, but required to run the application (examples: DirectX, Java or .NET runtime)."""
     softwareVersion: NamedNode
     """Version of the software instance."""
+    source: NamedNode
+    """The source or cause of the event."""
     sourceOrganization: NamedNode
     """The Organization on whose behalf the creator was working."""
     sourcedFrom: NamedNode
@@ -5761,6 +6113,8 @@ we define a supporting type, [[SpeakableSpecification]]  which is defined to be 
       """
     specialty: NamedNode
     """One of the domain specialities to which this web page's content applies."""
+    specification: NamedNode
+    """A specification of the product, often grouped by a section header/name. This is a cleaner alternative to additionalProperty for strict retail product specifications."""
     speechToTextMarkup: NamedNode
     """Form of markup used. eg. [SSML](https://www.w3.org/TR/speech-synthesis11) or [IPA](https://www.wikidata.org/wiki/Property:P898)."""
     speed: NamedNode
@@ -5841,6 +6195,8 @@ we define a supporting type, [[SpeakableSpecification]]  which is defined to be 
     """Identifies a [[Trip]] that is a subTrip of this Trip.  For example Day 1, Day 2, etc. of a multi-day trip."""
     subjectOf: NamedNode
     """A CreativeWork or Event about this Thing."""
+    substanceOfConcern: NamedNode
+    """A substance of concern (SoC) contained within the product, typically based on regulatory lists like REACH or RoHS."""
     subtitleLanguage: NamedNode
     """Languages in which subtitles/captions are available, in [IETF BCP 47 standard format](http://tools.ietf.org/html/bcp47)."""
     successorOf: NamedNode
@@ -5940,6 +6296,8 @@ Open-ended date ranges can be written with ".." in place of the end date. For ex
     """Approximate or typical time it usually takes to work with or through the content of this work for the typical or target audience."""
     timeToComplete: NamedNode
     """The expected length of time to complete the program if attending full-time."""
+    timestamp: NamedNode
+    """The instant the event occured."""
     tissueSample: NamedNode
     """The type of tissue sample required for the test."""
     title: NamedNode
@@ -6002,7 +6360,12 @@ Since schema.org types like [[Movie]], [[TVEpisode]], [[TVSeason]], and [[TVSeri
     transcript: NamedNode
     """If this MediaObject is an AudioObject or VideoObject, the transcript of that object."""
     transitTime: NamedNode
-    """The typical delay the order has been sent for delivery and the goods reach the final customer. Typical properties: minValue, maxValue, unitCode (d for DAY)."""
+    """The typical delay the order has been sent for delivery and the goods reach the final customer.
+
+  In the context of [[ShippingDeliveryTime]], use the [[QuantitativeValue]]. Typical properties: minValue, maxValue, unitCode (d for DAY).
+
+  In the context of [[ShippingConditions]], use the [[ServicePeriod]]. It has a duration (as a [[QuantitativeValue]]) and also business days and a cut-off time.
+"""
     transitTimeLabel: NamedNode
     """Label to match an [[OfferShippingDetails]] with a [[DeliveryTimeSettings]] (within the context of a [[shippingSettingsLink]] cross-reference)."""
     translationOfWork: NamedNode
@@ -6068,7 +6431,7 @@ This property can be used alongside the license property which indicates license
     validFor: NamedNode
     """The duration of validity of a permit or similar thing."""
     validForMemberTier: NamedNode
-    """The membership program tier an Offer (or a PriceSpecification, OfferShippingDetails, or MerchantReturnPolicy under an Offer) is valid for."""
+    """The membership program tier(s) an Offer (or a PriceSpecification, OfferShippingDetails, or MerchantReturnPolicy under an Offer) is valid for."""
     validFrom: NamedNode
     """The date when the item becomes valid."""
     validIn: NamedNode
@@ -6078,9 +6441,11 @@ This property can be used alongside the license property which indicates license
     validUntil: NamedNode
     """The date when the item is no longer valid."""
     value: NamedNode
-    """The value of a [[QuantitativeValue]] (including [[Observation]]) or property value node.\n\n* For [[QuantitativeValue]] and [[MonetaryAmount]], the recommended type for values is 'Number'.\n* For [[PropertyValue]], it can be 'Text', 'Number', 'Boolean', or 'StructuredValue'.\n* Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols.\n* Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator."""
+    """The value of a [[QuantitativeValue]] (including [[Observation]]) or property value node.\n\n* For [[QuantitativeValue]] and [[MonetaryAmount]], the recommended type for values is 'Number'.\n* For [[PropertyValue]], it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'.\n* Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols.\n* Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator."""
     valueAddedTaxIncluded: NamedNode
     """Specifies whether the applicable value-added tax (VAT) is included in the price specification or not."""
+    valueGroup: NamedNode
+    """A header or section name for grouping related property values."""
     valueMaxLength: NamedNode
     """Specifies the allowed range for number of characters in a literal value."""
     valueMinLength: NamedNode
@@ -6102,9 +6467,9 @@ This property can be used alongside the license property which indicates license
     	for the issue, if the issue is a variant printing. For example, "Bryan Hitch
     	Variant Cover" or "2nd Printing Variant"."""
     variesBy: NamedNode
-    """Indicates the property or properties by which the variants in a [[ProductGroup]] vary, e.g. their size, color etc. Schema.org properties can be referenced by their short name e.g. "color"; terms defined elsewhere can be referenced with their URIs."""
+    """Indicates the property or properties by which the variants in a [[ProductGroup]] vary, e.g. their size, color etc. Schema.org properties can be referenced by their short name e.g. "color"; terms defined elsewhere can be referenced with their URIs. Variant properties can be provided using [[PropertyValue]] instead of plain [[Text]], to allow specification of the values available for a variant property."""
     vatID: NamedNode
-    """The Value-added Tax ID of the organization or person."""
+    """The value-added Tax ID of the organization or person with national prefix (for example IT123456789). Can also be described as [[iso6523Code]] with proper prefix."""
     vehicleConfiguration: NamedNode
     """A short text indicating the configuration of the vehicle, e.g. '5dr hatchback ST 2.5 MT 225 hp' or 'limited edition'."""
     vehicleEngine: NamedNode
@@ -6153,6 +6518,8 @@ This property can be used alongside the license property which indicates license
     """The URL for a feed, e.g. associated with a podcast series, blog, or series of date-stamped updates. This is usually RSS or Atom."""
     weight: NamedNode
     """The weight of the product or person."""
+    weightPercentage: NamedNode
+    """Value representing the fraction of the weight that is used to compute the shipping price. Example: 0.10 and a shipping weight of 15kg would add $1.5 to the order price, where the $ is the currency of the order."""
     weightTotal: NamedNode
     """The permitted total weight of the loaded vehicle, including passengers and cargo and the weight of the empty vehicle.\n\nTypical unit code(s): KGM for kilogram, LBR for pound\n\n* Note 1: You can indicate additional information in the [[name]] of the [[QuantitativeValue]] node.\n* Note 2: You may also link to a [[QualitativeValue]] node that provides additional information using [[valueReference]].\n* Note 3: Note that you can use [[minValue]] and [[maxValue]] to indicate ranges."""
     wheelbase: NamedNode
@@ -6162,7 +6529,7 @@ This property can be used alongside the license property which indicates license
     winner: NamedNode
     """A sub property of participant. The winner of the action."""
     wordCount: NamedNode
-    """The number of words in the text of the Article."""
+    """The number of words in the text of the CreativeWork such as an Article, Book, etc."""
     workExample: NamedNode
     """Example/instance/realization/derivation of the concept of this creative work. E.g. the paperback edition, first edition, or e-book."""
     workFeatured: NamedNode

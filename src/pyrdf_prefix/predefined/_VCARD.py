@@ -1,12 +1,12 @@
 from pyoxigraph import NamedNode
 
-from pyrdf_prefix.namespace import PredefinedNamespace
+from pyrdf_prefix import PredefinedNamespace
 
 
 class VCARD(PredefinedNamespace):
     """Ontology for vCard based on RFC6350"""
 
-    # Conversion-Date: 2024-09-30T10:48+00:00
+    # Conversion-Date: 2026-12-16T21:37+00:00
     # Source: http://www.w3.org/2006/vcard/ns#
 
     _nsBaseIri = "http://www.w3.org/2006/vcard/ns#"
@@ -31,6 +31,8 @@ class VCARD(PredefinedNamespace):
 
     Address: NamedNode
     """To specify the components of the delivery address for the  object"""
+    AddressBook: NamedNode
+    """This term is not part of vCard as defined by the IETF"""
     BBS: NamedNode
     """This class is deprecated"""
     Car: NamedNode
@@ -90,6 +92,8 @@ class VCARD(PredefinedNamespace):
     """Used for type codes. The URI of the type code must be used as the value for Type."""
     VCard: NamedNode
     """The vCard class is  equivalent to the new Kind class, which is the parent for the four explicit types of vCards (Individual, Organization, Location, Group)"""
+    WebID: NamedNode
+    """This term is not part of vCard as defined by the IETF"""
     Work: NamedNode
     """This implies that the property is related to an individual's work place"""
     X400: NamedNode
@@ -110,6 +114,8 @@ class VCARD(PredefinedNamespace):
     """The formatted text corresponding to the name of the object"""
     geo: NamedNode
     """This object property has been mapped"""
+    groupIndex: NamedNode
+    """This term is not part of vCard as defined by the IETF"""
     hasAdditionalName: NamedNode
     """Used to support property parameters for the additional name data property"""
     hasAddress: NamedNode
@@ -188,6 +194,10 @@ class VCARD(PredefinedNamespace):
     """To specify a uniform resource locator associated with the object"""
     hasValue: NamedNode
     """Used to indicate the resource value of an object property that requires property parameters"""
+    inAddressBook: NamedNode
+    """This term is not part of vCard as defined by the IETF"""
+    includesGroup: NamedNode
+    """This term is not part of vCard as defined by the IETF"""
     key: NamedNode
     """This object property has been mapped"""
     label: NamedNode
@@ -206,6 +216,8 @@ class VCARD(PredefinedNamespace):
     """This data property has been deprecated"""
     n: NamedNode
     """This object property has been mapped"""
+    nameEmailIndex: NamedNode
+    """This term is not part of vCard as defined by the IETF"""
     nickname: NamedNode
     """The nick name associated with the object"""
     note: NamedNode

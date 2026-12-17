@@ -1,12 +1,12 @@
 from pyoxigraph import NamedNode
 
-from pyrdf_prefix.namespace import PredefinedNamespace
+from pyrdf_prefix import PredefinedNamespace
 
 
 class OG(PredefinedNamespace):
     """The Open Graph protocol"""
 
-    # Conversion-Date: 2024-09-30T10:48+00:00
+    # Conversion-Date: 2026-12-16T21:37+00:00
     # Source: https://ogp.me/ns/ogp.me.ttl
 
     _nsBaseIri = "http://ogp.me/ns#"
@@ -19,6 +19,7 @@ class OG(PredefinedNamespace):
         "audio:title",
         "audio:type",
         "country-name",
+        "image:alt",
         "image:height",
         "image:secure_url",
         "image:type",

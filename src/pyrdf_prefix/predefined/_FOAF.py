@@ -1,12 +1,12 @@
 from pyoxigraph import NamedNode
 
-from pyrdf_prefix.namespace import PredefinedNamespace
+from pyrdf_prefix import PredefinedNamespace
 
 
 class FOAF(PredefinedNamespace):
     """Friend of a Friend: linking people and information using the Web"""
 
-    # Conversion-Date: 2024-09-30T10:48+00:00
+    # Conversion-Date: 2026-12-16T21:37+00:00
     # Source: http://xmlns.com/foaf/spec/index.rdf
 
     _nsBaseIri = "http://xmlns.com/foaf/0.1/"
@@ -103,11 +103,9 @@ class FOAF(PredefinedNamespace):
     made: NamedNode
     """Something that was made by this agent."""
     maker: NamedNode
-    """An agent that 
-made this thing."""
+    """An agent that  made this thing."""
     mbox: NamedNode
-    """A 
-personal mailbox, ie. an Internet mailbox associated with exactly one owner, the first owner of this mailbox. This is a 'static inverse functional property', in that  there is (across time and change) at most one individual that ever has any particular value for foaf:mbox."""
+    """A  personal mailbox, ie. an Internet mailbox associated with exactly one owner, the first owner of this mailbox. This is a 'static inverse functional property', in that  there is (across time and change) at most one individual that ever has any particular value for foaf:mbox."""
     mbox_sha1sum: NamedNode
     """The sha1sum of the URI of an Internet mailbox associated with exactly one owner, the  first owner of the mailbox."""
     member: NamedNode
