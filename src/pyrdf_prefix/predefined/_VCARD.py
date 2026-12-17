@@ -6,8 +6,8 @@ from pyrdf_prefix import PredefinedNamespace
 class VCARD(PredefinedNamespace):
     """Ontology for vCard based on RFC6350"""
 
-    # Conversion-Date: 2026-12-16T21:37+00:00
-    # Source: http://www.w3.org/2006/vcard/ns#
+    # Conversion-Date: 2026-12-17T13:24+00:00
+    # Source: https://www.w3.org/2006/vcard/ns.ttl
 
     _nsBaseIri = "http://www.w3.org/2006/vcard/ns#"
     _issueWarning = True

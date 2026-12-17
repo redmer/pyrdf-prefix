@@ -1,13 +1,13 @@
 from pyoxigraph import NamedNode
 
-from pyrdf_prefix.namespace import PredefinedNamespace
+from pyrdf_prefix import PredefinedNamespace
 
 
 class DUV(PredefinedNamespace):
     """Dataset Usage Vocabulary"""
 
-    # Conversion-Date: 2024-09-30T10:48+00:00
-    # Source: http://www.w3.org/ns/duv#
+    # Conversion-Date: 2026-12-17T13:24+00:00
+    # Source: https://www.w3.org/ns/duv
 
     _nsBaseIri = "http://www.w3.org/ns/duv#"
     _issueWarning = True

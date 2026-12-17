@@ -6,8 +6,8 @@ from pyrdf_prefix import PredefinedNamespace
 class RDFS(PredefinedNamespace):
     """The RDF Schema vocabulary (RDFS)"""
 
-    # Conversion-Date: 2026-12-16T21:37+00:00
-    # Source: http://www.w3.org/2000/01/rdf-schema#
+    # Conversion-Date: 2026-12-17T13:24+00:00
+    # Source: https://www.w3.org/2000/01/rdf-schema.ttl
 
     _nsBaseIri = "http://www.w3.org/2000/01/rdf-schema#"
     _issueWarning = True

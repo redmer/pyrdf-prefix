@@ -1,5 +1,6 @@
 import csv
 import datetime as dt
+import io
 import keyword
 import urllib.request
 from dataclasses import dataclass
@@ -11,6 +12,28 @@ from pyoxigraph import Literal, NamedNode, RdfFormat, Store
 
 type DescMapping = dict[NamedNode, Literal]
 
+# Fallback formats, used when the Content-Type of a response is too generic to
+# derive an RDF syntax from.
+CONTENT_TYPE_FORMATS: dict[str, RdfFormat] = {
+    "text/turtle": RdfFormat.TURTLE,
+    "application/x-turtle": RdfFormat.TURTLE,
+    "application/rdf+xml": RdfFormat.RDF_XML,
+    "application/xml": RdfFormat.RDF_XML,
+    "text/xml": RdfFormat.RDF_XML,
+    "application/ld+json": RdfFormat.JSON_LD,
+    "application/n-triples": RdfFormat.N_TRIPLES,
+    "application/n-quads": RdfFormat.N_QUADS,
+    "application/trig": RdfFormat.TRIG,
+}
+
+
+def sniff_format(content_type: str | None) -> RdfFormat | None:
+    """Pick an RdfFormat from a Content-Type header, ignoring charset params."""
+    if not content_type:
+        return None
+    media_type = content_type.split(";", 1)[0].strip().lower()
+    return CONTENT_TYPE_FORMATS.get(media_type)
+
 
 @dataclass
 class PredefinedClass:
@@ -20,19 +43,39 @@ class PredefinedClass:
     sourceIRI: str | None = None  # overrides iri, if defined
     hasContainerMembershipProperties: bool = False
     title: str = ""
+    fallbackIRIs: tuple[str, ...] = ()  # secondary sources to try if sourceIRI fails
+    actualSource: str | None = None  # URL that actually supplied the data
 
 
 def load_from_url(info: PredefinedClass) -> DescMapping:
     if info.downloadFormat is None:
         raise ValueError("Cannot attempt to download file without format")
 
-    # Download and parse the original source file
-    req = urllib.request.Request(info.sourceIRI or info.nsIRI)
-    req.add_header("Accept", "*/*")
-    req.add_header("User-Agent", "curl/8.7.1")
-    f = urllib.request.urlopen(req)
-    store = Store()
-    store.load(f, info.downloadFormat, base_iri=info.nsIRI)
+    # Download and parse the original source file, trying each fallback URL in
+    # order until one yields a parseable RDF document.
+    candidates = [info.sourceIRI or info.nsIRI, *info.fallbackIRIs]
+    last_error: Exception | None = None
+    for url in candidates:
+        req = urllib.request.Request(url)
+        req.add_header("Accept", "*/*")
+        req.add_header("User-Agent", "curl/8.7.1")
+        try:
+            with urllib.request.urlopen(req) as response:
+                content_type = response.headers.get("Content-Type")
+                data = response.read()
+            store = Store()
+            fmt = sniff_format(content_type) or info.downloadFormat
+            store.load(io.BytesIO(data), fmt, base_iri=info.nsIRI)
+        except Exception as err:  # e.g. missing URL, HTTP error, or parse failure
+            print(f"Source {url!r} unusable for {info.nsIRI}: {err}", file=stderr)
+            last_error = err
+            continue
+        info.actualSource = url
+        break
+    else:
+        raise RuntimeError(
+            f"All sources failed for {info.nsIRI}: {last_error}"
+        ) from last_error
 
     # Get all defined localnames, whether as subject, predicate or object.
     lnames = set()
@@ -103,8 +146,8 @@ from pyrdf_prefix import PredefinedNamespace
 
 class {alias}(PredefinedNamespace):
     """{info.title}"""
-    # Conversion-Date: {dt.datetime.now(dt.UTC).isoformat(timespec='minutes')}
-    # Source: {info.sourceIRI or info.nsIRI}
+    # Conversion-Date: {dt.datetime.now(dt.UTC).isoformat(timespec="minutes")}
+    # Source: {info.actualSource or info.sourceIRI or info.nsIRI}
 
     _nsBaseIri = "{info.nsIRI}"
     _issueWarning = {info.issueWarnings}
